@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meal Prep">
+<meta name="theme-color" content="#111214">
+<title>Meal Prep</title>
+<style>
+:root{--bg:#111214;--card:#1b1d21;--card2:#23262b;--fg:#f4f4f5;--mut:#9ca3af;--line:#2e3238;--acc:#f59e0b;--good:#22c55e;--bad:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{padding:calc(14px + env(safe-area-inset-top)) 18px 6px}
+h1{font-size:26px;margin:0}
+.sub{color:var(--mut);font-size:14px}
+.wrap{padding:8px 14px}
+.card{background:var(--card);border-radius:18px;margin:12px 0;overflow:hidden}
+.hero{height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;letter-spacing:4px}
+.pad{padding:14px 16px}
+.title{font-size:19px;font-weight:700;margin:0 0 2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--card2);border-radius:99px;padding:4px 10px;font-size:13px}
+.chip b{color:var(--acc)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.btn{background:var(--acc);color:#111;font-weight:700;border-radius:14px;padding:12px 16px;width:100%;margin-top:12px;font-size:16px}
+.ghost{background:var(--card2);color:var(--fg)}
+nav{position:fixed;left:0;right:0;bottom:0;background:#16181bee;backdrop-filter:blur(10px);display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;background:none;padding:10px 0 12px;font-size:12px;color:var(--mut)}
+nav button span{display:block;font-size:22px}
+nav button.on{color:var(--acc)}
+.back{background:none;color:var(--acc);font-size:16px;padding:6px 0}
+.sec{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:18px 2px 6px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.chk{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-size:16px}
+.row.done .chk{background:var(--good);border-color:var(--good);color:#111}
+.row.done .txt{color:var(--mut);text-decoration:line-through}
+.txt{flex:1}
+.small{font-size:13px;color:var(--mut)}
+.step{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.semo{font-size:30px;width:44px;height:44px;border-radius:12px;background:var(--card2);display:flex;align-items:center;justify-content:center;flex:none}
+.step.done .stxt{color:var(--mut)}
+.step.done .semo{background:#14532d}
+.num{font-size:12px;color:var(--acc);font-weight:700}
+.tbtn{margin-top:8px;background:var(--card2);border-radius:12px;padding:8px 12px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.tbtn.run{background:#78350f;color:#fde68a}
+.tbtn.fin{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.note{background:#422006;color:#fde68a;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+#timers{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;display:flex;flex-direction:column;gap:8px}
+.tpill{background:#0b0c0e;border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 24px #0008}
+.tpill.fin{border-color:var(--bad);animation:pulse 1s infinite}
+.ring{width:46px;height:46px;flex:none}
+.tname{flex:1;font-size:14px}
+.tleft{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.x{background:var(--card2);border-radius:10px;padding:6px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:8px 16px;border-top:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;white-space:nowrap;color:var(--acc);font-weight:700}
+.daytot{display:flex;justify-content:space-between;padding:10px 16px;background:var(--card2);font-weight:700}
+.daytot span:last-child{color:var(--acc)}
+.lift{color:#fde68a}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding:14px 16px;background:var(--card2)}
+</style>
+</head>
+<body>
+<header><h1 id="h">Meal Prep</h1><div class="sub" id="hs">Week 1 · cut versions of food you saved</div></header>
+<div class="wrap" id="app"></div>
+<div id="timers"></div>
+<nav>
+ <button data-t="recipes" class="on"><span>🍳</span>Recipes</button>
+ <button data-t="week"><span>📅</span>Week</button>
+ <button data-t="shop"><span>🛒</span>Shop</button>
+</nav>
+<script>
+const RECIPES=[
+{id:'plan',name:'Sunday Game Plan',tag:'Both preps · ~75 min',emoji:'⏱️🔥🍝',grad:'#334155,#0f172a',
+ macros:null,
+ note:'Run this one on Sunday. It cooks Prep A and Prep B together so nothing sits around. Open each recipe for the exact amounts.',
+ ingredients:['Big pot, big pan (or 2 pans)','11 meal-prep containers','Everything for Prep A + Prep B'],
+ steps:[
+ {e:'💧',t:'Fill your biggest pot with water, add 1 tbsp salt, lid on, high heat.',min:10,tn:'Water to a boil'},
+ {e:'🔪',t:'While it heats: cube the chicken (1 inch) and the sirloin (1 inch). Pat the shrimp dry with paper towel. Chop the sun-dried tomatoes. Mince 8 garlic cloves (4 per recipe).'},
+ {e:'🍝',t:'Water boiling: add ALL 24 oz of Protein+ penne. Set the timer 1 min under the box time. Scoop out 1 cup of pasta water before you drain.',min:9,tn:'Penne'},
+ {e:'⚖️',t:'Drain and split the pasta into two equal piles (one for A, one for B).'},
+ {e:'🍯',t:'Cook Prep A (chicken alfredo) steps 2-5 now.'},
+ {e:'🌶️',t:'Wipe the pan, then cook Prep B (Cajun steak + shrimp) steps 2-5.'},
+ {e:'📦',t:'Portion: A into 6 containers, B into 5. Fridge = what you eat through Wednesday. Freezer = Thursday and later.'},
+ {e:'❄️',t:'Let containers cool 20 min with lids off before they go in the fridge/freezer.',min:20,tn:'Cool down'}
+ ]},
+{id:'a',name:'Honey Butter Chicken Tuscan Alfredo',tag:'Prep A · 6 portions',emoji:'🍯🍗🍝',grad:'#f59e0b,#92400e',
+ macros:{kcal:650,p:62,c:60,f:18},
+ note:'Cut version of the creamy honey-butter chicken pasta look: lean breast, milk + a little cream cheese instead of heavy cream, protein pasta. Numbers are my estimate. Log it in Cal AI with them.',
+ ingredients:['2.5 lb chicken breast, cubed','12 oz Barilla Protein+ penne (half the pot)','2 tbsp butter','3 tbsp honey','4 garlic cloves, minced','3 oz sun-dried tomatoes, chopped','2 cups 1% milk','4 oz cream cheese (Philadelphia)','2 oz grated parmesan (~2/3 cup)','5 oz baby spinach (half the bag)','2 tsp Italian seasoning, 1 tsp paprika, salt, pepper','Spray oil'],
+ steps:[
+ {e:'🍝',t:'Cook the penne (or use your half from the Game Plan). Save ½ cup pasta water.',min:9,tn:'Penne (A)'},
+ {e:'🍗',t:'Season the chicken with Italian seasoning, paprika, salt and pepper. Spray a big pan, medium-high heat. Spread the chicken out and cook, tossing a few times.',min:7,tn:'Chicken'},
+ {e:'🍯',t:'Last minute: add 2 tbsp butter + 3 tbsp honey and toss until the chicken is glazed and sticky. Cut the biggest piece: no pink. Take the chicken out.',min:1,tn:'Honey butter glaze'},
+ {e:'🧄',t:'Same pan, medium heat: garlic + sun-dried tomatoes, stir 1 min. Pour in the milk, add the cream cheese, whisk until smooth and gently bubbling.',min:4,tn:'Alfredo sauce'},
+ {e:'🥬',t:'Off the heat: stir in the parmesan, then the spinach until it wilts. Too thick? Splash of pasta water.',min:2,tn:'Wilt spinach'},
+ {e:'📦',t:'Toss the pasta and chicken in the sauce. Split evenly into 6 containers. Reheat: microwave 2 min, stir, 1 more min.'}
+ ]},
+{id:'b',name:'Cajun Garlic Butter Steak & Shrimp Penne',tag:'Prep B · 5 portions',emoji:'🥩🍤🌶️',grad:'#dc2626,#7f1d1d',
+ macros:{kcal:645,p:64,c:60,f:13},
+ note:'Cut version of the creamy Cajun steak + shrimp pasta look: lean sirloin, evaporated milk instead of heavy cream, 1 tbsp butter instead of a stick’s worth. Numbers are my estimate.',
+ ingredients:['1.25 lb sirloin tip, 1-inch cubes','1.25 lb raw peeled shrimp, patted dry','12 oz Barilla Protein+ penne (half the pot)','1 tbsp Cajun seasoning + ½ tsp paprika','1 tbsp butter','4 garlic cloves, minced','1 can (12 oz) Carnation lowfat evaporated milk','2 oz grated parmesan (~2/3 cup)','½ tsp Italian seasoning, salt, pepper','Spray oil'],
+ steps:[
+ {e:'🍝',t:'Cook the penne (or use your half from the Game Plan). Save ½ cup pasta water.',min:9,tn:'Penne (B)'},
+ {e:'🌶️',t:'Toss the steak with half the Cajun + the paprika + salt. Toss the shrimp with the rest of the Cajun.'},
+ {e:'🥩',t:'Spray the pan, HIGH heat, wait till it smokes a little. Steak in one layer, don’t touch it, then toss and give it 1 more min. Take it out. It finishes when you reheat, so leave it a bit pink.',min:3,tn:'Sear steak'},
+ {e:'🍤',t:'Shrimp in, about 1½-2 min a side until pink and curled into a C (an O means overcooked). Take them out.',min:3,tn:'Shrimp'},
+ {e:'🧈',t:'Medium heat: 1 tbsp butter + garlic, 30 sec. Pour in the evaporated milk + Italian seasoning and simmer until it coats a spoon.',min:4,tn:'Cream sauce'},
+ {e:'🧀',t:'Off the heat: whisk in the parmesan. Pasta in, then steak + shrimp. Loosen with pasta water. Split into 5 containers.',min:1,tn:'Parmesan'}
+ ]},
+{id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Tue/Wed/Fri/Sat/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
+ macros:{kcal:525,p:36,c:56,f:14},
+ note:'Saturday after the lift: 2 tbsp honey instead of 1 (~590 kcal).',
+ ingredients:['40 g oats (½ cup)','250 ml 1% milk (1 cup)','1 tbsp honey','2 eggs + 100 ml liquid egg whites','Spray oil'],
+ steps:[
+ {e:'🥣',t:'Oats + milk in a big bowl (it bubbles up). Microwave, stir halfway.',min:2.5,tn:'Oatmeal'},
+ {e:'🍳',t:'Meanwhile: spray a pan, medium heat, eggs + whites, stir slowly until just set.',min:3,tn:'Scramble'},
+ {e:'🍯',t:'Honey on the oats. Done.'}
+ ]},
+{id:'egg',name:'Eggs + Toast',tag:'Breakfast · Mon/Thu, Sat pre-shift',emoji:'🍳🍞',grad:'#ca8a04,#713f12',
+ macros:{kcal:490,p:27,c:57,f:16},
+ note:'Mon/Thu: 3 eggs, 2 toast, banana (~490). Sat 2:30: 3 eggs, 2 toast, carrots (~415). Sun lunch: 2 eggs + 100 ml whites, 2 toast (~365).',
+ ingredients:['3 eggs','2 slices whole wheat bread','1 banana or a handful of baby carrots','Spray oil'],
+ steps:[
+ {e:'🍞',t:'Bread in the toaster.'},
+ {e:'🍳',t:'Spray a pan, medium heat, scramble the eggs.',min:3,tn:'Eggs'},
+ {e:'🍌',t:'Plate with the banana (or carrots).'}
+ ]},
+{id:'pot',name:'Microwave Potato',tag:'Lift days · Tue + Sat',emoji:'🥔⚡',grad:'#78716c,#292524',
+ macros:{kcal:165,p:4,c:37,f:0},
+ note:'Carbs for the lift days. Salt, pepper, a spoon of salsa or ketchup are basically free.',
+ ingredients:['1 medium russet potato'],
+ steps:[
+ {e:'🍴',t:'Wash it, poke it 6-8 times with a fork.'},
+ {e:'⚡',t:'Microwave on a plate.',min:5,tn:'Potato side 1'},
+ {e:'🔄',t:'Flip it. A fork should slide in easy when it’s done.',min:3,tn:'Potato side 2'}
+ ]},
+{id:'veg',name:'Steamed Broccoli / California Blend',tag:'Side · dinners',emoji:'🥦',grad:'#15803d,#052e16',
+ macros:{kcal:30,p:3,c:6,f:0},
+ note:'1 cup per dinner. Steam-in-bag: follow the bag time instead.',
+ ingredients:['1 cup frozen broccoli or California blend','2 tbsp water'],
+ steps:[
+ {e:'🥦',t:'Veg + water in a bowl, cover with a plate. Microwave.',min:3,tn:'Broccoli'},
+ {e:'🧂',t:'Drain, salt and pepper.'}
+ ]},
+{id:'ham',name:'Ham Sandwich',tag:'Snack · Sun 3 PM',emoji:'🥪',grad:'#be185d,#500724',
+ macros:{kcal:255,p:23,c:28,f:4},note:null,
+ ingredients:['2 slices whole wheat bread','3 oz deli ham','Mustard'],
+ steps:[{e:'🥪',t:'Mustard on the bread, ham in. That’s it.'}]},
+{id:'burg',name:'Garlic Parm Smash Burger (cut)',tag:'Swap for any prep portion · 2 burgers per lb',emoji:'🍔🧄🧀',grad:'#ea580c,#431407',
+ macros:{kcal:490,p:43,c:24,f:24},
+ note:'The garlic-parm burger look, built for the cut: lean 90/10 sirloin from your freezer, one slice of cheese, parmesan-garlic crust on the bun instead of a butter or mayo dip. Eat it instead of a Prep portion and freeze that portion for next week.',
+ ingredients:['6 oz 90/10 ground sirloin (from the freezer), 2 balls of 3 oz','1 American single','1 hamburger bun','1 tbsp grated parmesan + ¼ tsp garlic powder (or 1 small grated clove)','Pickles, mustard, ketchup (free-ish)','Salt, pepper, spray oil'],
+ steps:[
+ {e:'❄️',t:'Night before: move the ground sirloin from the freezer to the fridge.'},
+ {e:'🔥',t:'Cast iron or heavy pan, HIGH heat, light spray. Beef balls in, smash thin with a spatula, salt + pepper. Don’t move them.',min:2,tn:'Smash side 1'},
+ {e:'🧀',t:'Flip, cheese on one patty, stack the other on top.',min:1,tn:'Cheese melt'},
+ {e:'🧄',t:'Spray the cut sides of the bun, press them into the parmesan + garlic, toast face-down in the pan until golden.',min:0.75,tn:'Parm-crust bun'},
+ {e:'🍔',t:'Build it: pickles, mustard, ketchup. Done.'}
+ ]}
+];
+const WEEK=[
+ {d:'Sunday',k:1820,p:155,m:[['Breakfast: oatmeal + egg scramble',525],['Lunch: 2 eggs + whites, 2 toast',365],['3 PM: ham sandwich',255],['Dinner: Prep B + broccoli',675]]},
+ {d:'Monday',k:1800,p:153,m:[['6:30: 3 eggs, 2 toast, banana',490],['2:30: Prep A',635],['7:00: Prep B + broccoli',675]]},
+ {d:'Tuesday · LIFT',lift:1,k:2250,p:171,m:[['6:30: oatmeal + egg scramble',525],['2:30 pre-lift: banana + toast + honey',250],['After the walk: Prep B + potato',810],['7:00: Prep A + California blend',665]]},
+ {d:'Wednesday',k:1790,p:133,m:[['6:30: oatmeal + egg scramble',525],['2:30: Prep A + baby carrots',665],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',495]]},
+ {d:'Thursday',k:1800,p:153,m:[['6:30: 3 eggs, 2 toast, banana',490],['2:30: Prep A',635],['7:00: Prep B + broccoli',675]]},
+ {d:'Friday',k:1790,p:133,m:[['6:30: oatmeal + egg scramble',525],['2:30: Prep A + baby carrots',665],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',495]]},
+ {d:'Saturday · LIFT',lift:1,k:2265,p:140,m:[['5:30 pre-lift: banana',105],['7:00: oatmeal (2 tbsp honey) + eggs',590],['11:30: Prep A + potato',800],['2:30: 3 eggs, 2 toast, carrots',415],['Break: banana',105],['8:05: milk + toast + honey',250]]}
+];
+const SHOP=[
+ ['Produce',[['Kroger Tender Baby Spinach 10 oz','Produce',2.49,'~65 kcal'],['Garlic, 1 bulb','Produce table 4',0.79,'~45 kcal'],['Kroger baby carrots 16 oz','Produce',1.19,'~160 kcal'],['2 bunches bananas','Fruit',2.06,'~1,260 kcal']]],
+ ['Aisles',[['Kroger grated parmesan 8 oz','Aisle 4',3.49,'~910 kcal'],['Bella Sun Luci sun-dried tomatoes 3 oz','Aisle 6',3.99,'~220 kcal'],['Smart Way Cajun seasoning (skip if home)','Aisle 6',1.25,'0 kcal'],['Smart Way paprika (skip if home)','Aisle 6',1.25,'0 kcal'],['Carnation Evaporated Lowfat 2% Milk 12 oz','Aisle 7',1.69,'~300 kcal']]],
+ ['Meat & seafood',[['Heritage Farm chicken breasts ~4.5 lb (freeze 2 lb)','Meat 101',11.66,'~2,450 kcal'],['Choice Sirloin Tip ~1.25 lb','Meat 101',15.00,'~810 kcal'],['Raw peeled shrimp 31/40, ask for 1.25 lb','Seafood 102 counter',9.99,'~480 kcal'],['Kroger Black Forest deli ham 9 oz','Packaged Meat 111',3.79,'~270 kcal']]],
+ ['Dairy',[['Kroger large eggs 18 ct + 12 ct','Dairy 100',4.44,'~2,160 kcal'],['Kroger liquid egg whites 32 oz','Dairy 100',6.79,'~530 kcal'],['Kroger 1% milk, 1 gallon','Dairy 100',3.19,'~1,580 kcal']]],
+ ['Only if needed',[['Kroger 100% whole wheat bread 24 oz','Aisle 2',1.79,'80/slice'],['Kroger hamburger buns (cut burgers)','Aisle 2',1.99,'110 each'],['Kroger salted butter','Dairy 100',3.29,'100/tbsp']]]
+];
+const S=JSON.parse(localStorage.getItem('mp')||'{}');S.chk=S.chk||{};S.timers=S.timers||[];
+const save=()=>localStorage.setItem('mp',JSON.stringify(S));
+let tab='recipes',open=null;
+const $=s=>document.querySelector(s);
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function render(){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ const a=$('#app');
+ if(tab==='recipes'&&!open){$('#h').textContent='Meal Prep';$('#hs').textContent='Week 1 · cut versions of food you saved';
+  a.innerHTML=RECIPES.map(r=>`<div class="card" onclick="openR('${r.id}')"><div class="hero" style="background:linear-gradient(135deg,${r.grad})">${r.emoji}</div><div class="pad"><div class="title">${r.name}</div><div class="small">${r.tag}</div>${r.macros?`<div class="chips"><span class="chip"><b>${r.macros.kcal}</b> kcal</span><span class="chip"><b>${r.macros.p}g</b> protein</span><span class="chip">${r.macros.c}g carbs</span><span class="chip">${r.macros.f}g fat</span></div>`:''}</div></div>`).join('');}
+ else if(tab==='recipes'){const r=RECIPES.find(x=>x.id===open);$('#h').textContent=r.name;$('#hs').textContent=r.tag;
+  const done=k=>S.chk[k]?'done':'';
+  a.innerHTML=`<button class="back" onclick="openR(null)">‹ All recipes</button>
+  <div class="card"><div class="hero" style="background:linear-gradient(135deg,${r.grad})">${r.emoji}</div>
+  <div class="pad">${r.macros?`<div class="chips"><span class="chip"><b>${r.macros.kcal}</b> kcal</span><span class="chip"><b>${r.macros.p}g</b> protein</span><span class="chip">${r.macros.c}g C</span><span class="chip">${r.macros.f}g F</span><span class="chip">per portion</span></div>`:''}${r.note?`<div class="note">${r.note}</div>`:''}</div></div>
+  <div class="sec">Ingredients · tap to check off</div><div class="card">${r.ingredients.map((x,i)=>`<div class="row ${done(r.id+'i'+i)}" onclick="tog('${r.id}i${i}')"><div class="chk">${S.chk[r.id+'i'+i]?'✓':''}</div><div class="txt">${x}</div></div>`).join('')}</div>
+  <div class="sec">Steps</div><div class="card">${r.steps.map((s,i)=>{const k=r.id+'s'+i;return `<div class="step ${done(k)}"><div class="semo" onclick="tog('${k}')">${S.chk[k]?'✅':s.e}</div><div class="stxt" style="flex:1"><div class="num">STEP ${i+1}</div><div onclick="tog('${k}')">${s.t}</div>${s.min?`<button class="tbtn" id="tb-${k}" onclick="startT('${k}','${(s.tn||'Timer').replace(/'/g,'')}',${s.min})">⏱️ ${fmt(s.min*60)}</button>`:''}</div></div>`}).join('')}</div>
+  <button class="btn ghost" onclick="resetR('${r.id}')">Reset checkmarks</button>`;updT();}
+ else if(tab==='week'){$('#h').textContent='This Week';$('#hs').textContent='Rest days ~1,800 · lift days ~2,250';
+  a.innerHTML=WEEK.map(d=>`<div class="card"><div class="pad title ${d.lift?'lift':''}">${d.d}</div><table>${d.m.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</table><div class="daytot"><span>${d.p} g protein</span><span>${d.k.toLocaleString()} kcal</span></div></div>`).join('')+`<div class="note">Lift days: fast carbs right before the lift, carbs + protein right after. Losing more than 1% body weight a week or lifts dropping → add a potato (+165) on rest days.</div>`;}
+ else{$('#h').textContent='Kroger List';$('#hs').textContent='Your usual store · prices Dec 5';
+  let all=0,left=0;SHOP.forEach(([g,items])=>items.forEach((it,i)=>{if(g!=='Only if needed'){all+=it[2];if(!S.chk['sh'+g+i])left+=it[2]}}));
+  a.innerHTML=`<div class="card"><div class="tot"><span>Must-buys</span><span>$${all.toFixed(2)}</span></div><div class="tot" style="background:none"><span>Still in the cart to grab</span><span>$${left.toFixed(2)}</span></div></div>`+
+  SHOP.map(([g,items])=>`<div class="sec">${g}</div><div class="card">${items.map((it,i)=>{const k='sh'+g+i;return `<div class="row ${S.chk[k]?'done':''}" onclick="tog('${k}')"><div class="chk">${S.chk[k]?'✓':''}</div><div class="txt">${it[0]}<div class="small">${it[1]} · ${it[3]}</div></div><div style="font-weight:700">$${it[2].toFixed(2)}</div></div>`}).join('')}</div>`).join('')+
+  `<div class="note">Already home, don't buy: cooking spray, potatoes, honey, oats, Protein+ penne, frozen broccoli, California blend, cream cheese, Italian seasoning, onion powder, 90/10 ground sirloin + American singles, whey.</div><button class="btn ghost" onclick="resetShop()">Uncheck everything</button>`;}
+ window.scrollTo(0,0);
+}
+function openR(id){open=id;render()}
+function tog(k){S.chk[k]=!S.chk[k];save();const y=scrollY;render();scrollTo(0,y)}
+function resetR(id){Object.keys(S.chk).forEach(k=>{if(k.startsWith(id))delete S.chk[k]});save();render()}
+function resetShop(){Object.keys(S.chk).forEach(k=>{if(k.startsWith('sh'))delete S.chk[k]});save();render()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;open=null;render()});
+let ac=null,wl=null;
+function unlock(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume()}
+function beep(){if(!ac)return;const t=ac.currentTime;for(let i=0;i<3;i++){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t+i*.35);g.gain.exponentialRampToValueAtTime(.5,t+i*.35+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.35+.25);o.start(t+i*.35);o.stop(t+i*.35+.3)}}
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.onrelease=()=>wl=null}}catch(e){}}
+function startT(k,name,min){unlock();wake();const ex=S.timers.find(t=>t.k===k);if(ex){S.timers=S.timers.filter(t=>t.k!==k)}else{S.timers.push({k,name,end:Date.now()+min*60000,dur:min*60})}save();updT()}
+function stopT(k){S.timers=S.timers.filter(t=>t.k!==k);save();updT()}
+function updT(){const now=Date.now();const box=$('#timers');
+ box.innerHTML=S.timers.map(t=>{const left=(t.end-now)/1000,fin=left<=0,f=fin?1:1-left/t.dur,C=2*Math.PI*19;
+  return `<div class="tpill ${fin?'fin':''}"><svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" fill="none" stroke="#2e3238" stroke-width="5"/><circle cx="23" cy="23" r="19" fill="none" stroke="${fin?'#ef4444':'#f59e0b'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}" transform="rotate(-90 23 23)"/></svg><div class="tname">${t.name}<div class="small">${fin?'DONE':'running'}</div></div><div class="tleft">${fin?'0:00':fmt(left)}</div><button class="x" onclick="stopT('${t.k}')">${fin?'OK':'✕'}</button></div>`}).join('');
+ S.timers.forEach(t=>{const b=document.getElementById('tb-'+t.k);if(b){const left=(t.end-now)/1000;b.className='tbtn '+(left<=0?'fin':'run');b.textContent=left<=0?'⏰ Done! tap to clear':'⏱️ '+fmt(left)+' · tap to cancel'}});
+ S.timers.forEach(t=>{if(t.end<=now&&!t.rang){t.rang=1;save();beep();if(navigator.vibrate)navigator.vibrate([300,150,300,150,300])}});
+ if(S.timers.some(t=>t.end<=now)&&Math.floor(now/1500)%2===0&&S.timers.some(t=>t.end>now-60000&&t.end<=now))beep();
+}
+setInterval(updT,500);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wl=null;if(S.timers.length)wake();updT()}});
+document.addEventListener('touchstart',unlock,{once:true});
+const H=location.hash.slice(1);if(H==='week'||H==='shop')tab=H;else if(RECIPES.some(r=>r.id===H))open=H;
+render();
+</script>
+</body>
+</html>
