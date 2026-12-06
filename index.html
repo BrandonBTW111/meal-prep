@@ -96,7 +96,7 @@ const RECIPES=[
  'B: both cooked shrimp trays (13 oz + 7 oz = 20 oz), thawed, tails off, patted dry. Toss the cocktail sauce cups',
  'B: 1 tbsp Cajun seasoning + ½ tsp paprika + salt',
  'B: 1 tbsp butter + ½ tsp Italian seasoning',
- 'B: 1 can Carnation lowfat evaporated milk'
+ 'B: 1½ cups 1% milk + 1 oz cream cheese (from the same block as A)'
  ],
  steps:[
  {e:'💧',t:'Biggest pot of water + 1 tbsp salt, lid on, HIGH heat.',min:10,tn:'Water to a boil'},
@@ -110,7 +110,7 @@ const RECIPES=[
  {e:'🥬',t:'Heat OFF: stir in 2 oz parmesan, then the spinach. Pasta pile A + the chicken in, toss. Too thick? Splash of pasta water. Taste, add a pinch of salt.'},
  {e:'📦',t:'Split Prep A into 6 containers. Rinse and wipe the pan.'},
  {e:'🥩',t:'PREP B. Spray the pan, HIGH heat, wait till it smokes a little. Bison in one layer, don’t touch it 1 min, toss, 1 more min. Leave it pink, it cooks more when you reheat. Move to a bowl.',min:2,tn:'Sear bison'},
- {e:'🧈',t:'Medium heat: 1 tbsp butter + 4 garlic cloves, 30 sec. Pour in the evaporated milk + ½ tsp Italian seasoning, simmer until it coats a spoon.',min:4,tn:'Cajun cream sauce'},
+ {e:'🧈',t:'Medium heat: 1 tbsp butter + 4 garlic cloves, 30 sec. Pour in 1½ cups 1% milk + 1 oz cream cheese + ½ tsp Italian seasoning. Whisk till the cream cheese melts, then simmer (don’t boil hard) until it thickens and coats a spoon.',min:7,tn:'Cajun cream sauce'},
  {e:'🍤',t:'Heat OFF: whisk in 2 oz parmesan. Pasta pile B, the bison and the shrimp in. Stir 1 min just to warm the shrimp (it’s already cooked). Loosen with pasta water.',min:1,tn:'Warm shrimp'},
  {e:'📦',t:'Split Prep B into 5 containers.'},
  {e:'❄️',t:'Lids off, cool 20 min. Then: fridge = what you eat through Wednesday. Freezer = Thursday and later.',min:20,tn:'Cool down'}
@@ -129,14 +129,14 @@ const RECIPES=[
  ]},
 {id:'b',name:'Cajun Garlic Butter Steak & Shrimp Penne',tag:'Prep B · 5 portions',emoji:'🥩🍤🌶️',grad:'#dc2626,#7f1d1d',
  macros:{kcal:645,p:64,c:60,f:13},
- note:'Cut version of the creamy Cajun steak + shrimp pasta look: lean sirloin, evaporated milk instead of heavy cream, 1 tbsp butter instead of a stick’s worth. Numbers are my estimate.',
- ingredients:['2 Simple Truth bison strip loin steaks (1 lb), 1-inch cubes (or 1.25 lb sirloin tip)','Both cooked shrimp trays (13 oz + 7 oz = 20 oz), thawed, tails off, patted dry. Toss the cocktail sauce cups','12 oz Barilla Protein+ penne (half the pot)','1 tbsp Cajun seasoning + ½ tsp paprika','1 tbsp butter','4 garlic cloves, minced','1 can (12 oz) Carnation lowfat evaporated milk','2 oz grated parmesan (~2/3 cup)','½ tsp Italian seasoning, salt, pepper','Spray oil'],
+ note:'Cut version of the creamy Cajun steak + shrimp pasta look: lean sirloin, 1% milk + a little cream cheese instead of heavy cream, 1 tbsp butter instead of a stick’s worth. Numbers are my estimate.',
+ ingredients:['2 Simple Truth bison strip loin steaks (1 lb), 1-inch cubes (or 1.25 lb sirloin tip)','Both cooked shrimp trays (13 oz + 7 oz = 20 oz), thawed, tails off, patted dry. Toss the cocktail sauce cups','12 oz Barilla Protein+ penne (half the pot)','1 tbsp Cajun seasoning + ½ tsp paprika','1 tbsp butter','4 garlic cloves, minced','1½ cups 1% milk + 1 oz cream cheese','2 oz grated parmesan (~2/3 cup)','½ tsp Italian seasoning, salt, pepper','Spray oil'],
  steps:[
  {e:'🍝',t:'Cook the penne (or use your half from the Game Plan). Save ½ cup pasta water.',min:9,tn:'Penne (B)'},
  {e:'🌶️',t:'Toss the steak with half the Cajun + the paprika + salt. Toss the shrimp with the rest of the Cajun.'},
  {e:'🥩',t:'Spray the pan, HIGH heat, wait till it smokes a little. Steak in one layer, don’t touch it, then toss and give it 1 more min. Take it out. It finishes when you reheat, so leave it a bit pink.',min:3,tn:'Sear steak'},
  {e:'🍤',t:'Shrimp is already cooked: DON’T sear it. Pull the tails off now and set it aside. It goes in at the very end.'},
- {e:'🧈',t:'Medium heat: 1 tbsp butter + garlic, 30 sec. Pour in the evaporated milk + Italian seasoning and simmer until it coats a spoon.',min:4,tn:'Cream sauce'},
+ {e:'🧈',t:'Medium heat: 1 tbsp butter + garlic, 30 sec. Pour in 1½ cups 1% milk + 1 oz cream cheese + Italian seasoning. Whisk, then simmer (don’t boil hard) until it coats a spoon.',min:7,tn:'Cream sauce'},
  {e:'🧀',t:'Off the heat: whisk in the parmesan. Pasta in, then steak + the cooked shrimp, stir 1 min just to warm it. Loosen with pasta water. Split into 5 containers.',min:1,tn:'Parmesan'}
  ]},
 {id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Tue/Wed/Fri/Sat/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
@@ -201,7 +201,7 @@ const WEEK=[
 ];
 const SHOP=[
  ['Produce',[['Kroger Tender Baby Spinach 10 oz','Produce',2.49,'~65 kcal'],['Garlic, 1 bulb','Produce table 4',0.79,'~45 kcal'],['Kroger baby carrots 16 oz','Produce',1.19,'~160 kcal'],['2 bunches bananas','Fruit',2.06,'~1,260 kcal']]],
- ['Aisles',[['Kroger grated parmesan 8 oz','Aisle 4',3.49,'~910 kcal'],['Bella Sun Luci sun-dried tomatoes 3 oz','Aisle 6',3.99,'~220 kcal'],['Smart Way Cajun seasoning (skip if home)','Aisle 6',1.25,'0 kcal'],['Smart Way paprika (skip if home)','Aisle 6',1.25,'0 kcal'],['Carnation Evaporated Lowfat 2% Milk 12 oz','Aisle 7',1.69,'~300 kcal']]],
+ ['Aisles',[['Kroger grated parmesan 8 oz','Aisle 4',3.49,'~910 kcal'],['Bella Sun Luci sun-dried tomatoes 3 oz','Aisle 6',3.99,'~220 kcal'],['Smart Way Cajun seasoning (skip if home)','Aisle 6',1.25,'0 kcal'],['Smart Way paprika (skip if home)','Aisle 6',1.25,'0 kcal'],['Evaporated milk (store was out: use 1½ cups 1% milk + 1 oz cream cheese)','Aisle 7',null,'—']]],
  ['Meat & seafood',[['Heritage Farm chicken breasts ~4.5 lb (freeze 2 lb)','Meat 101',11.66,'~2,450 kcal'],['Bison strip loin x2 (or sirloin tip ~1.25 lb)','Meat 101',15.00,'~810 kcal'],['Raw peeled shrimp 31/40, ask for 1.25 lb','Seafood 102 counter',9.99,'~480 kcal'],['Kroger Black Forest deli ham 9 oz','Packaged Meat 111',3.79,'~270 kcal']]],
  ['Dairy',[['Kroger large eggs 18 ct + 12 ct','Dairy 100',4.44,'~2,160 kcal'],['Kroger liquid egg whites 32 oz','Dairy 100',6.79,'~530 kcal'],['Kroger 1% milk, 1 gallon','Dairy 100',3.19,'~1,580 kcal']]],
  ['Family list (not in your totals)',[['Garlic powder','Aisle 6 (spices)',null,''],['Diet Coke','Drinks aisle',null,'0 kcal'],['Hot chocolate mix','Coffee/cocoa aisle',null,''],['Diet root beer (A&W Zero or Diet Mug)','Drinks aisle',null,'0 kcal'],['Almond milk','Dairy 100',null,''],['Eggs (extra pack, if separate from yours)','Dairy 100',null,''],['Whipped cream','Dairy 100',null,''],['Baby carrots (extra bag, if separate from yours)','Produce',null,''],['Baked Lays','Chips aisle',null,''],['Seaweed snack packs (gimMe / Annie Chun’s)','International/Asian aisle',null,''],['Bubly sparkling water','Drinks aisle',null,'']]],
