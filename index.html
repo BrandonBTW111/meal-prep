@@ -67,7 +67,7 @@ td:last-child{text-align:right;white-space:nowrap;color:var(--acc);font-weight:7
 </style>
 </head>
 <body>
-<header><h1 id="h">Meal Prep</h1><div class="sub" id="hs">Week 1 · cut versions of food you saved</div></header>
+<header><h1 id="h">Meal Prep</h1><div class="sub" id="hs">Week of Dec 13 · lasagna + fajita mac</div></header>
 <div class="wrap" id="app"></div>
 <div id="timers"></div>
 <nav>
@@ -77,70 +77,79 @@ td:last-child{text-align:right;white-space:nowrap;color:var(--acc);font-weight:7
 </nav>
 <script>
 const RECIPES=[
-{id:'plan',name:'Sunday Game Plan',tag:'Both preps, every step · ~75 min',emoji:'⏱️🔥🍝',grad:'#334155,#0f172a',
+{id:'gp13',name:'Sunday Game Plan',tag:'Both preps, every step · ~90 min',emoji:'⏱️🔥🧀',grad:'#334155,#0f172a',
  macros:null,
- note:'Everything for BOTH recipes in one list, cooked in order. You never have to leave this page. Makes 6 Prep A (chicken alfredo) + 5 Prep B (bison + shrimp).',
-  ingredients:[
- 'GEAR: biggest pot, big pan, colander, cutting board, paper towels, 11 containers',
- '🍝 Barilla Protein+ penne: 24 oz / 2 boxes (A 12 · B 12)',
- '🍗 Chicken breast: 2.5 lb, 1-inch cubes (A)',
- '🥩 Bison strip loin: 2 steaks / 1 lb, 1-inch cubes (B)',
- '🍤 Cooked shrimp: both trays, 20 oz, thawed, tails off (B). Toss the cocktail sauce cups',
- '🥛 fairlife 2% milk: 3½ cups (A 2 · B 1½)',
- '🧀 Cream cheese: 5 oz (A 4 · B 1)',
- '🧀 Grated parmesan: 4 oz (A 2 · B 2)',
- '🧈 Butter: 3 tbsp (A 2 · B 1)',
- '🍯 Honey: 3 tbsp (A)',
- '🍅 Diced tomatoes: 1 can, drained (A)',
- '🥬 Frozen leaf spinach: whole bag, thawed + squeezed (A)',
- '🧄 Garlic: 8 cloves, minced (A 4 · B 4)',
- '🌿 Italian seasoning: 2½ tsp (A 2 · B ½)',
- '🌶️ Paprika: 1½ tsp (A 1 · B ½)',
- '🌶️ Cajun seasoning: 1 tbsp (B: 2 tsp on bison, 1 tsp on shrimp)',
+ note:'Everything for BOTH recipes in one list, cooked in order. The lasagna bakes while you make the fajita mac. Makes 6 Prep A (lasagna) + 5 Prep B (fajita mac). Amounts match your Kroger list.',
+ ingredients:[
+ 'GEAR: 9x13 baking dish (or any ~3 qt oven dish), foil, big pot, big pan, colander, cutting board, paper towels, 11 containers',
+ '🥩 96/4 lean ground beef: 2 lb (A)',
+ '🍗 Chicken breast: 1.75 lb, bite-size strips (B)',
+ '🍝 Oven-ready lasagna sheets: ~16, the box (A)',
+ '🍝 Elbow macaroni: 10 oz (B)',
+ '🧅 1 yellow onion, diced (A)',
+ '🍄 Mushrooms: 8 oz, sliced (A)',
+ '🧄 Garlic: 4 cloves, minced (A)',
+ '🍅 Crushed tomatoes 28 oz + tomato paste 6 oz (A)',
+ '🥬 Frozen chopped spinach: 10 oz, thawed + squeezed dry (A)',
+ '🧀 1% cottage cheese: 24 oz (A)',
+ '🥚 1 egg (A)',
+ '🧀 Grated parmesan: 1 oz, ~⅓ cup (A)',
+ '🧀 Part-skim mozzarella: 6 oz (A)',
+ '🫑 Frozen pepper + onion strips: 16 oz bag (B)',
+ '🥛 fairlife 2% milk: 2 cups + 2 tbsp cornstarch (B)',
+ '🧀 Reduced-fat cheddar: 4 oz (B, hold a handful back for the top)',
+ '🧀 Cream cheese: 1 oz (B)',
+ '🍅 Salsa: ½ cup (B)',
+ '🫘 Black beans: 1 can, drained + rinsed (B)',
+ '🌿 Italian seasoning: 1 tbsp (A)',
+ '🌶️ Fajita mix (B): 2 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, 1 tsp garlic powder, ½ tsp onion powder',
  '🧂 Salt: 1 tbsp for the pasta water + pinches for both meats',
- '🧂 Black pepper: a few shakes (A + B)',
+ '🧂 Black pepper (A + B)',
  '💨 Spray oil (A + B)'
  ],
  steps:[
- {e:'💧',t:'Biggest pot of water + 1 tbsp salt, lid on, HIGH heat.',min:10,tn:'Water to a boil'},
- {e:'🔪',t:'While it heats: cube the chicken and the bison (1 inch). Pull the shrimp tails off and pat dry. Mince all 8 garlic cloves. Drain the diced tomatoes. Thaw the spinach in the microwave (2 min), then squeeze it dry in a paper towel.',min:2,tn:'Thaw spinach'},
- {e:'🧂',t:'Season: chicken with 2 tsp Italian seasoning, 1 tsp paprika, salt, pepper. Bison with 2 tsp Cajun, ½ tsp paprika, salt, pepper. Shrimp with the last 1 tsp Cajun. Keep them all in separate bowls.'},
- {e:'🍝',t:'Water boiling: dump in ALL 24 oz penne. Stir so it doesn’t stick. Before draining, scoop out 1 cup of pasta water. Drain, then split the pasta into two equal piles (A and B).',min:9,tn:'Penne'},
- {e:'🍗',t:'PREP A. While the pasta cooks: spray the big pan, medium-high. Chicken in, spread out, toss every couple of minutes.',min:7,tn:'Chicken'},
- {e:'🍯',t:'Add 2 tbsp butter + 3 tbsp honey, toss until glazed and sticky. Cut the biggest piece: no pink inside. Move the chicken to a bowl.',min:1,tn:'Honey glaze'},
- {e:'🍅',t:'Same pan, medium-high: 4 garlic cloves + the drained tomatoes. Cook until the liquid is gone and they start to brown.',min:5,tn:'Cook down tomatoes'},
- {e:'🥛',t:'Pour in 2 cups milk, add the cream cheese, whisk until smooth and gently bubbling.',min:4,tn:'Alfredo sauce'},
- {e:'🥬',t:'Heat OFF: stir in 2 oz parmesan, then the spinach. Pasta pile A + the chicken in, toss. Too thick? Splash of pasta water. Taste, add a pinch of salt.'},
- {e:'📦',t:'Split Prep A into 6 containers. Rinse and wipe the pan.'},
- {e:'🥩',t:'PREP B. Spray the pan, HIGH heat, wait till it smokes a little. Bison in one layer, don’t touch it 1 min, toss, 1 more min. Leave it pink, it cooks more when you reheat. Move to a bowl.',min:2,tn:'Sear bison'},
- {e:'🧈',t:'Medium heat: 1 tbsp butter + 4 garlic cloves, 30 sec. Pour in 1½ cups fairlife 2% milk + 1 oz cream cheese + ½ tsp Italian seasoning. Whisk till the cream cheese melts, then simmer (don’t boil hard) until it thickens and coats a spoon.',min:7,tn:'Cajun cream sauce'},
- {e:'🍤',t:'Heat OFF: whisk in 2 oz parmesan. Pasta pile B, the bison and the shrimp in. Stir 1 min just to warm the shrimp (it’s already cooked). Loosen with pasta water.',min:1,tn:'Warm shrimp'},
- {e:'📦',t:'Split Prep B into 5 containers.'},
- {e:'❄️',t:'Lids off, cool 20 min. Then: fridge = what you eat through Wednesday. Freezer = Thursday and later.',min:20,tn:'Cool down'}
+ {e:'🔥',t:'Oven to 375°F. Big pot of water + 1 tbsp salt, lid on, HIGH heat (for the elbows).',min:10,tn:'Water to a boil'},
+ {e:'🔪',t:'While it heats: dice the onion, slice the mushrooms, mince 4 garlic cloves. Thaw the spinach (microwave 3 min), squeeze it bone dry in paper towels. Cut the chicken into bite-size strips and toss with the fajita mix + salt. Drain + rinse the beans. In a cup, whisk 2 cups cold milk + 2 tbsp cornstarch.',min:3,tn:'Thaw spinach'},
+ {e:'🥩',t:'PREP A sauce. Spray the big pan, medium-high: onion + mushrooms until soft and the water is gone.',min:6,tn:'Onion + mushrooms'},
+ {e:'🍖',t:'Add the 2 lb beef, break it up, cook till no pink. Add garlic, 1 tbsp Italian seasoning, salt, pepper, the tomato paste, 30 sec. Pour in the crushed tomatoes + ½ cup water (the dry noodles drink it). Simmer.',min:10,tn:'Meat sauce'},
+ {e:'🍝',t:'Water boiling: elbows in. Pull them 1 min early, they finish in the sauce. Save ½ cup pasta water, drain.',min:7,tn:'Elbows'},
+ {e:'🥣',t:'Cheese layer: cottage cheese + egg + parmesan. Blend smooth if you have a blender, or mash hard with a fork. Stir in the spinach.'},
+ {e:'🧱',t:'Build it in the 9x13: thin layer of sauce, sheets (break to fit), ⅓ of the cheese mix, sauce. Do that 3 times. Last sheets, rest of the sauce. Cover every noodle edge or it stays hard. Mozzarella on top.'},
+ {e:'♨️',t:'Spray the underside of a foil sheet, cover tight, bake. Clean the pan while it goes.',min:35,tn:'Lasagna covered'},
+ {e:'🍗',t:'PREP B (while it bakes). Spray the pan, HIGH heat. Chicken in two batches so it browns instead of steaming. Cut the biggest piece: no pink. Into a bowl.',min:7,tn:'Chicken'},
+ {e:'🫑',t:'Same pan, high: frozen pepper strips straight in. Cook till the water is gone and the edges char. Into the chicken bowl.',min:6,tn:'Peppers'},
+ {e:'🥛',t:'Medium heat: whisk the milk + cornstarch again, pour in, keep whisking till it bubbles and coats a spoon.',min:4,tn:'Cheese sauce'},
+ {e:'🧀',t:'Heat OFF: cheddar (minus a handful) + cream cheese, stir till smooth. Stir in ½ cup salsa. Elbows, chicken, peppers and beans in. Too thick? Splash of pasta water.'},
+ {e:'⏰',t:'Lasagna timer done: foil OFF, back in uncovered.',min:10,tn:'Lasagna uncovered'},
+ {e:'✨',t:'LOOKS: broiler on HIGH, lasagna on the top rack till the cheese browns in spots. Watch it, it burns fast. Fajita mac: split into 5 containers, last cheddar + a spoon of salsa + a pinch of smoked paprika on top.',min:2.5,tn:'Broil'},
+ {e:'⏳',t:'Let the lasagna rest before cutting or it slides apart. Then cut 6 squares into containers.',min:15,tn:'Rest lasagna'},
+ {e:'❄️',t:'Lids off, cool 20 min. Fridge = what you eat through Wednesday. Freezer = Thursday and later.',min:20,tn:'Cool down'}
  ]},
-{id:'a',name:'Honey Butter Chicken Tuscan Alfredo',tag:'Prep A · 6 portions',emoji:'🍯🍗🍝',grad:'#f59e0b,#92400e',
- macros:{kcal:655,p:64,c:58,f:19},
- note:'Cut version of the creamy honey-butter chicken pasta look: lean breast, milk + a little cream cheese instead of heavy cream, protein pasta. Numbers are my estimate. Log it in Cal AI with them.',
- ingredients:['2.5 lb chicken breast, cubed','12 oz Barilla Protein+ penne (half the pot)','2 tbsp butter','3 tbsp honey','4 garlic cloves, minced','1 can (14.5 oz) diced tomatoes, drained well','2 cups fairlife 2% milk','4 oz cream cheese (Philadelphia)','2 oz grated parmesan (~2/3 cup)','Whole bag frozen leaf spinach, thawed and squeezed dry','2 tsp Italian seasoning, 1 tsp paprika, salt, pepper','Spray oil'],
+{id:'las',name:'Spinach Beef Lasagna (cut)',tag:'Prep A · 6 portions',emoji:'🍝🥩🧀',grad:'#b91c1c,#450a0a',
+ macros:{kcal:600,p:65,c:50,f:15},
+ note:'My own cut lasagna: 96/4 beef, blended 1% cottage cheese instead of ricotta, spinach in the cheese layer, part-skim mozzarella on top. ~5 g fiber a portion. Numbers are my estimate.',
+ ingredients:['2 lb 96/4 lean ground beef','1 yellow onion, diced','8 oz mushrooms, sliced','4 garlic cloves, minced','28 oz crushed tomatoes + 6 oz tomato paste + ½ cup water','1 tbsp Italian seasoning, salt, pepper','24 oz 1% cottage cheese','1 egg','1 oz grated parmesan (~⅓ cup)','10 oz frozen chopped spinach, thawed + squeezed dry','~16 oven-ready lasagna sheets','6 oz part-skim mozzarella','Spray oil, foil'],
  steps:[
- {e:'🍝',t:'Cook the penne (or use your half from the Game Plan). Save ½ cup pasta water.',min:9,tn:'Penne (A)'},
- {e:'🍗',t:'Season the chicken with Italian seasoning, paprika, salt and pepper. Spray a big pan, medium-high heat. Spread the chicken out and cook, tossing a few times.',min:7,tn:'Chicken'},
- {e:'🍯',t:'Last minute: add 2 tbsp butter + 3 tbsp honey and toss until the chicken is glazed and sticky. Cut the biggest piece: no pink. Take the chicken out.',min:1,tn:'Honey butter glaze'},
- {e:'🧄',t:'Same pan, medium-high: garlic + the drained diced tomatoes, cook until the liquid is gone and they start to brown (4-5 min). Pour in the milk, add the cream cheese, whisk until smooth and gently bubbling.',min:4,tn:'Alfredo sauce'},
- {e:'🥬',t:'Off the heat: stir in the parmesan, then the squeezed spinach, stir 1 min. Too thick? Splash of pasta water.',min:2,tn:'Wilt spinach'},
- {e:'📦',t:'Toss the pasta and chicken in the sauce. Split evenly into 6 containers. Reheat: splash of milk or water on top, lid cracked, microwave 2 min, stir, 1 more min till steaming.'}
+ {e:'🔥',t:'Oven to 375°F. Spray a big pan, medium-high: onion + mushrooms till soft and dry.',min:6,tn:'Onion + mushrooms'},
+ {e:'🍖',t:'Beef in, break it up, cook till no pink. Garlic, Italian seasoning, salt, pepper, paste, 30 sec. Crushed tomatoes + ½ cup water, simmer.',min:10,tn:'Meat sauce'},
+ {e:'🥣',t:'Cottage cheese + egg + parmesan, blended or mashed smooth. Stir in the spinach.'},
+ {e:'🧱',t:'9x13: sauce, sheets, ⅓ cheese mix, sauce. 3 times. Last sheets + rest of the sauce covering every edge. Mozzarella on top.'},
+ {e:'♨️',t:'Sprayed foil on tight, bake.',min:35,tn:'Covered'},
+ {e:'⏰',t:'Foil off, bake uncovered.',min:10,tn:'Uncovered'},
+ {e:'✨',t:'LOOKS: broiler on high, top rack, till the cheese browns in spots. Don’t walk away.',min:2.5,tn:'Broil'},
+ {e:'📦',t:'Rest 15 min, then cut 6 squares. Reheat: lid cracked, microwave 2 min, rest 1 min, 1 more min till hot in the middle.',min:15,tn:'Rest'}
  ]},
-{id:'b',name:'Cajun Garlic Butter Steak & Shrimp Penne',tag:'Prep B · 5 portions',emoji:'🥩🍤🌶️',grad:'#dc2626,#7f1d1d',
- macros:{kcal:575,p:67,c:48,f:17},
- note:'Cut version of the creamy Cajun steak + shrimp pasta look: lean bison + 20 oz shrimp, fairlife 2% milk + a little cream cheese instead of heavy cream, 1 tbsp butter instead of a stick’s worth. Numbers are my estimate.',
- ingredients:['2 Simple Truth bison strip loin steaks (1 lb), 1-inch cubes (or 1.25 lb sirloin tip)','Both cooked shrimp trays (13 oz + 7 oz = 20 oz), thawed, tails off, patted dry. Toss the cocktail sauce cups','12 oz Barilla Protein+ penne (half the pot)','1 tbsp Cajun seasoning + ½ tsp paprika','1 tbsp butter','4 garlic cloves, minced','1½ cups fairlife 2% milk + 1 oz cream cheese','2 oz grated parmesan (~2/3 cup)','½ tsp Italian seasoning, salt, pepper','Spray oil'],
+{id:'fmac',name:'Chicken Fajita Mac',tag:'Prep B · 5 portions',emoji:'🫑🍗🧀',grad:'#ea580c,#7c2d12',
+ macros:{kcal:645,p:60,c:67,f:14},
+ note:'My own cut version of loaded mac: chicken breast, a milk + cornstarch cheese sauce instead of cream, 4 oz reduced-fat cheddar, peppers and black beans for ~8 g fiber. fairlife 2% milk. Numbers are my estimate.',
+ ingredients:['1.75 lb chicken breast, bite-size strips','2 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, 1 tsp garlic powder, ½ tsp onion powder, salt','10 oz elbow macaroni','16 oz frozen pepper + onion strips','2 cups fairlife 2% milk + 2 tbsp cornstarch','4 oz reduced-fat shredded cheddar','1 oz cream cheese','½ cup salsa','1 can black beans, drained + rinsed','Spray oil'],
  steps:[
- {e:'🍝',t:'Cook the penne (or use your half from the Game Plan). Save ½ cup pasta water.',min:9,tn:'Penne (B)'},
- {e:'🌶️',t:'Toss the steak with half the Cajun + the paprika + salt. Toss the shrimp with the rest of the Cajun.'},
- {e:'🥩',t:'Spray the pan, HIGH heat, wait till it smokes a little. Steak in one layer, don’t touch it, then toss and give it 1 more min. Take it out. It finishes when you reheat, so leave it a bit pink.',min:3,tn:'Sear steak'},
- {e:'🍤',t:'Shrimp is already cooked: DON’T sear it. Pull the tails off now and set it aside. It goes in at the very end.'},
- {e:'🧈',t:'Medium heat: 1 tbsp butter + garlic, 30 sec. Pour in 1½ cups fairlife 2% milk + 1 oz cream cheese + Italian seasoning. Whisk, then simmer (don’t boil hard) until it coats a spoon.',min:7,tn:'Cream sauce'},
- {e:'🧀',t:'Off the heat: whisk in the parmesan. Pasta in, then steak + the cooked shrimp, stir 1 min just to warm it. Loosen with pasta water. Fold from the bottom so every container gets steak AND shrimp. Split into 5 containers. Reheat: splash of milk or water on top, lid cracked, microwave 1½ min, stir, 1 more min till steaming. Don’t blast it longer or the shrimp goes rubbery.',min:1,tn:'Parmesan'}
+ {e:'🍝',t:'Salted boiling water: elbows, 1 min less than the box. Save ½ cup pasta water, drain.',min:7,tn:'Elbows'},
+ {e:'🍗',t:'Toss the chicken with the spices + salt. Spray the pan, HIGH heat, two batches, no crowding. No pink inside. Out.',min:7,tn:'Chicken'},
+ {e:'🫑',t:'Same pan, high: frozen pepper strips till the water is gone and the edges char. Out.',min:6,tn:'Peppers'},
+ {e:'🥛',t:'Whisk cold milk + cornstarch, pour in on medium, whisk till bubbling and thick.',min:4,tn:'Cheese sauce'},
+ {e:'🧀',t:'Heat off: cheddar (keep a handful) + cream cheese, stir smooth. Salsa in. Elbows, chicken, peppers, beans in. Loosen with pasta water.'},
+ {e:'✨',t:'LOOKS: 5 containers, last cheddar + a spoon of salsa + a pinch of smoked paprika on top. Reheat: splash of milk, lid cracked, microwave 2 min, stir, 1 more min.'}
  ]},
 {id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Tue/Wed/Fri/Sat/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
  macros:{kcal:545,p:41,c:56,f:15},
@@ -169,10 +178,10 @@ const RECIPES=[
  {e:'⚡',t:'Microwave on a plate.',min:5,tn:'Potato side 1'},
  {e:'🔄',t:'Flip it. A fork should slide in easy when it’s done.',min:3,tn:'Potato side 2'}
  ]},
-{id:'veg',name:'Steamed Broccoli / California Blend',tag:'Side · dinners',emoji:'🥦',grad:'#15803d,#052e16',
+{id:'veg',name:'Steamed Broccoli / Green Beans',tag:'Side · dinners',emoji:'🥦',grad:'#15803d,#052e16',
  macros:{kcal:30,p:3,c:6,f:0},
- note:'1 cup per dinner. Steam-in-bag: follow the bag time instead.',
- ingredients:['1 cup frozen broccoli or California blend','2 tbsp water'],
+ note:'1 cup per dinner, broccoli or green beans (~35 kcal). Steam-in-bag: follow the bag time instead.',
+ ingredients:['1 cup frozen broccoli or green beans','2 tbsp water'],
  steps:[
  {e:'🥦',t:'Veg + water in a bowl, cover with a plate. Microwave.',min:3,tn:'Broccoli'},
  {e:'🧂',t:'Drain, salt and pepper.'}
@@ -194,13 +203,13 @@ const RECIPES=[
  ]}
 ];
 const WEEK=[
- {d:'Sunday',k:1865,p:165,m:[['Breakfast: oatmeal + egg scramble',525],['Lunch: 2 eggs + whites, 2 toast',425],['3 PM: ham sandwich',315],['Dinner: Prep B + broccoli',600]]},
- {d:'Monday',k:1785,p:159,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: Prep A',635],['7:00: Prep B + broccoli',600]]},
- {d:'Tuesday · LIFT',lift:1,k:2205,p:175,m:[['6:30: oatmeal + egg scramble',525],['2:30 pre-lift: banana + toast + honey',280],['After the walk: Prep B + potato',735],['7:00: Prep A + California blend',665]]},
- {d:'Wednesday',k:1820,p:135,m:[['6:30: oatmeal + egg scramble',525],['2:30: Prep A + baby carrots',665],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
- {d:'Thursday',k:1785,p:159,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: Prep A',635],['7:00: Prep B + broccoli',600]]},
- {d:'Friday',k:1820,p:135,m:[['6:30: oatmeal + egg scramble',525],['2:30: Prep A + baby carrots',665],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
- {d:'Saturday · LIFT',lift:1,k:2355,p:146,m:[['5:30 pre-lift: banana',105],['7:00: oatmeal (2 tbsp honey) + eggs',590],['11:30: Prep A + potato',800],['2:30: 3 eggs, 2 toast, carrots',475],['Break: banana',105],['8:05: milk + toast + honey',280]]}
+ {d:'Sunday',k:1940,p:159,m:[['Breakfast: oatmeal + egg scramble',525],['Lunch: 2 eggs + whites, 2 toast',425],['3 PM: ham sandwich',315],['Dinner: fajita mac + broccoli',675]]},
+ {d:'Monday',k:1825,p:154,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: lasagna',600],['7:00: fajita mac + green beans',675]]},
+ {d:'Tuesday · LIFT',lift:1,k:2245,p:170,m:[['6:30: oatmeal + egg scramble',525],['2:30 pre-lift: banana + toast + honey',280],['After the walk: fajita mac + potato',810],['7:00: lasagna + broccoli',630]]},
+ {d:'Wednesday',k:1785,p:136,m:[['6:30: oatmeal + egg scramble',525],['2:30: lasagna + baby carrots',630],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
+ {d:'Thursday',k:1825,p:154,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: lasagna',600],['7:00: fajita mac + green beans',675]]},
+ {d:'Friday',k:1785,p:136,m:[['6:30: oatmeal + egg scramble',525],['2:30: lasagna + baby carrots',630],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
+ {d:'Saturday · LIFT',lift:1,k:2320,p:147,m:[['5:30 pre-lift: banana',105],['7:00: oatmeal (2 tbsp honey) + eggs',590],['11:30: lasagna + potato',765],['2:30: 3 eggs, 2 toast, carrots',475],['Break: banana',105],['8:05: milk + toast + honey',280]]}
 ];
 const SHOP=[
  ['Meat',[['96/4 lean ground beef, 2 lb (lasagna)','Meat 101',13.98,'~1,200 kcal'],['Chicken breast, ~2 lb pack (fajita mac needs 1.75)','Meat 101',5.50,'~1,100 kcal'],['Kroger Black Forest deli ham 9 oz (Sun sandwich)','Packaged Meat 111',3.79,'~270 kcal']]],
@@ -220,7 +229,7 @@ const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const a=$('#app');
- if(tab==='recipes'&&!open){$('#h').textContent='Meal Prep';$('#hs').textContent='Week 1 · cut versions of food you saved';
+ if(tab==='recipes'&&!open){$('#h').textContent='Meal Prep';$('#hs').textContent='Week of Dec 13 · lasagna + fajita mac';
   a.innerHTML=RECIPES.map(r=>`<div class="card" onclick="openR('${r.id}')"><div class="hero" style="background:linear-gradient(135deg,${r.grad})">${r.emoji}</div><div class="pad"><div class="title">${r.name}</div><div class="small">${r.tag}</div>${r.macros?`<div class="chips"><span class="chip"><b>${r.macros.kcal}</b> kcal</span><span class="chip"><b>${r.macros.p}g</b> protein</span><span class="chip">${r.macros.c}g carbs</span><span class="chip">${r.macros.f}g fat</span></div>`:''}</div></div>`).join('');}
  else if(tab==='recipes'){const r=RECIPES.find(x=>x.id===open);$('#h').textContent=r.name;$('#hs').textContent=r.tag;
   const done=k=>S.chk[k]?'done':'';
@@ -230,13 +239,13 @@ function render(){
   <div class="sec">Ingredients · tap to check off</div><div class="card">${r.ingredients.map((x,i)=>`<div class="row ${done(r.id+'i'+i)}" onclick="tog('${r.id}i${i}')"><div class="chk">${S.chk[r.id+'i'+i]?'✓':''}</div><div class="txt">${x}</div></div>`).join('')}</div>
   <div class="sec">Steps</div><div class="card">${r.steps.map((s,i)=>{const k=r.id+'s'+i;return `<div class="step ${done(k)}"><div class="semo" onclick="tog('${k}')">${S.chk[k]?'✅':s.e}</div><div class="stxt" style="flex:1"><div class="num">STEP ${i+1}</div><div onclick="tog('${k}')">${s.t}</div>${s.min?`<button class="tbtn" id="tb-${k}" onclick="startT('${k}','${(s.tn||'Timer').replace(/'/g,'')}',${s.min})">⏱️ ${fmt(s.min*60)}</button>`:''}</div></div>`}).join('')}</div>
   <button class="btn ghost" onclick="resetR('${r.id}')">Reset checkmarks</button>`;updT();}
- else if(tab==='week'){$('#h').textContent='This Week';$('#hs').textContent='Rest days ~1,800 · lift days ~2,250';
+ else if(tab==='week'){$('#h').textContent='This Week';$('#hs').textContent='Rest days ~1,800 · lift days ~2,250 · prep kcal are estimates';
   a.innerHTML=WEEK.map(d=>`<div class="card"><div class="pad title ${d.lift?'lift':''}">${d.d}</div><table>${d.m.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</table><div class="daytot"><span>${d.p} g protein</span><span>${d.k.toLocaleString()} kcal</span></div></div>`).join('')+`<div class="note">Lift days: fast carbs right before the lift, carbs + protein right after. Losing more than 1% body weight a week or lifts dropping → add a potato (+165) on rest days.</div>`;}
  else{$('#h').textContent='Kroger List';$('#hs').textContent='Week of Dec 13 · lasagna + fajita mac · prices are estimates';
   let all=0,left=0;SHOP.forEach(([g,items])=>items.forEach((it,i)=>{if(it[2]!=null&&g!=='Only if needed'){all+=it[2];if(!S.chk['sh'+g+i])left+=it[2]}}));
   a.innerHTML=`<div class="card"><div class="tot"><span>Must-buys</span><span>$${all.toFixed(2)}</span></div><div class="tot" style="background:none"><span>Still in the cart to grab</span><span>$${left.toFixed(2)}</span></div></div>`+
   SHOP.map(([g,items])=>`<div class="sec">${g}</div><div class="card">${items.map((it,i)=>{const k='sh'+g+i;return `<div class="row ${S.chk[k]?'done':''}" onclick="tog('${k}')"><div class="chk">${S.chk[k]?'✓':''}</div><div class="txt">${it[0]}<div class="small">${it[1]}${it[3]?' · '+it[3]:''}</div></div><div style="font-weight:700">${it[2]==null?'':'$'+it[2].toFixed(2)}</div></div>`}).join('')}</div>`).join('')+
-  `<div class="note">Home: eggs only, so this is everything for the week (Sun dinner → Sat). Milk = fairlife 2% anywhere a recipe says 1%. Steps for both preps are in today’s 1 PM calendar event.</div><button class="btn ghost" onclick="resetShop()">Uncheck everything</button>`;}
+  `<div class="note">Home: eggs only, so this is everything for the week (Sun dinner → Sat). Milk = fairlife 2% anywhere a recipe says 1%. Steps for both preps are in the Recipes tab (start with the Sunday Game Plan).</div><button class="btn ghost" onclick="resetShop()">Uncheck everything</button>`;}
  window.scrollTo(0,0);
 }
 function openR(id){open=id;render()}
