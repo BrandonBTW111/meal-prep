@@ -143,9 +143,9 @@ const RECIPES=[
  {e:'🧀',t:'Off the heat: whisk in the parmesan. Pasta in, then steak + the cooked shrimp, stir 1 min just to warm it. Loosen with pasta water. Fold from the bottom so every container gets steak AND shrimp. Split into 5 containers. Reheat: splash of milk or water on top, lid cracked, microwave 1½ min, stir, 1 more min till steaming. Don’t blast it longer or the shrimp goes rubbery.',min:1,tn:'Parmesan'}
  ]},
 {id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Tue/Wed/Fri/Sat/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
- macros:{kcal:525,p:36,c:56,f:14},
+ macros:{kcal:545,p:41,c:56,f:15},
  note:'Saturday after the lift: 2 tbsp honey instead of 1 (~590 kcal).',
- ingredients:['40 g oats (½ cup)','250 ml 1% milk (1 cup)','1 tbsp honey','2 eggs + 100 ml liquid egg whites','Spray oil'],
+ ingredients:['40 g oats (½ cup)','1 cup fairlife 2% milk','1 tbsp honey','2 eggs + 100 ml liquid egg whites','Spray oil'],
  steps:[
  {e:'🥣',t:'Oats + milk in a big bowl (it bubbles up). Microwave, stir halfway.',min:2.5,tn:'Oatmeal'},
  {e:'🍳',t:'Meanwhile: spray a pan, medium heat, eggs + whites, stir slowly until just set.',min:3,tn:'Scramble'},
@@ -203,14 +203,16 @@ const WEEK=[
  {d:'Saturday · LIFT',lift:1,k:2355,p:146,m:[['5:30 pre-lift: banana',105],['7:00: oatmeal (2 tbsp honey) + eggs',590],['11:30: Prep A + potato',800],['2:30: 3 eggs, 2 toast, carrots',475],['Break: banana',105],['8:05: milk + toast + honey',280]]}
 ];
 const SHOP=[
- ['Produce',[['Kroger Tender Baby Spinach 10 oz','Produce',2.49,'~65 kcal'],['Garlic, 1 bulb','Produce table 4',0.79,'~45 kcal'],['Kroger baby carrots 16 oz','Produce',1.19,'~160 kcal'],['2 bunches bananas','Fruit',2.06,'~1,260 kcal']]],
- ['Aisles',[['Kroger grated parmesan 8 oz','Aisle 4',3.49,'~910 kcal'],['Bella Sun Luci sun-dried tomatoes 3 oz','Aisle 6',3.99,'~220 kcal'],['Smart Way Cajun seasoning (skip if home)','Aisle 6',1.25,'0 kcal'],['Smart Way paprika (skip if home)','Aisle 6',1.25,'0 kcal'],['Evaporated milk (store was out: use 1½ cups 1% milk + 1 oz cream cheese)','Aisle 7',null,'—']]],
- ['Meat & seafood',[['Heritage Farm chicken breasts ~4.5 lb (freeze 2 lb)','Meat 101',11.66,'~2,450 kcal'],['Bison strip loin x2 (or sirloin tip ~1.25 lb)','Meat 101',15.00,'~810 kcal'],['Raw peeled shrimp 31/40, ask for 1.25 lb','Seafood 102 counter',9.99,'~480 kcal'],['Kroger Black Forest deli ham 9 oz','Packaged Meat 111',3.79,'~270 kcal']]],
- ['Dairy',[['Kroger large eggs 18 ct + 12 ct','Dairy 100',4.44,'~2,160 kcal'],['Kroger liquid egg whites 32 oz','Dairy 100',6.79,'~530 kcal'],['Kroger 1% milk, 1 gallon','Dairy 100',3.19,'~1,580 kcal']]],
- ['Family list (not in your totals)',[['Garlic powder','Aisle 6 (spices)',null,''],['Diet Coke','Drinks aisle',null,'0 kcal'],['Hot chocolate mix','Coffee/cocoa aisle',null,''],['Diet root beer (A&W Zero or Diet Mug)','Drinks aisle',null,'0 kcal'],['Almond milk','Dairy 100',null,''],['Eggs (extra pack, if separate from yours)','Dairy 100',null,''],['Whipped cream','Dairy 100',null,''],['Baby carrots (extra bag, if separate from yours)','Produce',null,''],['Baked Lays','Chips aisle',null,''],['Seaweed snack packs (gimMe / Annie Chun’s)','International/Asian aisle',null,''],['Bubly sparkling water','Drinks aisle',null,'']]],
- ['Only if needed',[['Dave’s Killer Bread 21 Whole Grains (you have it)','Aisle 2',null,'110/slice'],['Kroger hamburger buns (cut burgers)','Aisle 2',1.99,'110 each'],['Kroger salted butter','Dairy 100',3.29,'100/tbsp']]]
+ ['Meat',[['96/4 lean ground beef, 2 lb (lasagna)','Meat 101',13.98,'~1,200 kcal'],['Chicken breast, ~2 lb pack (fajita mac needs 1.75)','Meat 101',5.50,'~1,100 kcal'],['Kroger Black Forest deli ham 9 oz (Sun sandwich)','Packaged Meat 111',3.79,'~270 kcal']]],
+ ['Dairy',[['fairlife 2% milk 52 oz x2 (oatmeal, fajita mac sauce, Sat milk)','Dairy 100',9.58,'120/cup · 13 g protein'],['Kroger liquid egg whites 32 oz','Dairy 100',6.79,'~530 kcal'],['1% low-fat cottage cheese 24 oz (lasagna)','Dairy 100',3.49,''],['Part-skim shredded mozzarella 8 oz (use 6)','Dairy 100',2.49,''],['Reduced-fat shredded cheddar 8 oz (use 4)','Dairy 100',2.49,''],['Cream cheese 8 oz brick (use 1 oz)','Dairy 100',1.79,''],['Kroger grated parmesan 8 oz (use 1 oz)','Aisle 4',3.49,'']]],
+ ['Produce',[['2 bunches bananas (12)','Fruit',2.06,'~1,260 kcal'],['Baby carrots 16 oz x2','Produce',2.38,''],['Russet potatoes 3 lb bag (Tue + Sat)','Produce',2.99,''],['1 yellow onion','Produce',0.99,''],['White mushrooms 8 oz','Produce',1.99,''],['Garlic, 1 bulb','Produce table 4',0.79,'']]],
+ ['Frozen',[['Frozen chopped spinach 10 oz (lasagna)','Frozen',1.49,''],['Frozen pepper + onion strips 16 oz (fajita mac)','Frozen',2.49,''],['Frozen green beans x2 (dinner side)','Frozen',2.50,''],['Frozen broccoli x1','Frozen',1.25,'']]],
+ ['Bread, pasta & cans',[['Dave’s Killer Bread 21 Whole Grains','Aisle 2',5.99,'110/slice'],['Old-fashioned oats 18 oz','Cereal aisle',2.29,''],['Oven-ready lasagna sheets, 1 box','Pasta aisle',2.99,''],['Elbow macaroni 16 oz (use 10)','Pasta aisle',1.25,''],['Crushed tomatoes 28 oz','Canned aisle',1.79,''],['Tomato paste 6 oz','Canned aisle',0.79,''],['Black beans 15 oz can','Canned aisle',0.99,''],['Salsa, 16 oz jar','Chips/Mexican aisle',2.99,'']]],
+ ['Pantry (skip anything still in the cabinet)',[['Cooking spray','Aisle 7',2.99,''],['Honey 12 oz (oatmeal, 1 tbsp a day)','Baking aisle',4.99,''],['Cornstarch (fajita mac sauce)','Baking aisle',1.79,''],['Yellow mustard','Condiments',1.29,''],['Italian seasoning','Aisle 6',1.25,''],['Chili powder','Aisle 6',1.25,''],['Cumin','Aisle 6',1.25,''],['Smoked paprika','Aisle 6',1.25,''],['Garlic powder','Aisle 6',1.25,''],['Onion powder','Aisle 6',1.25,'']]],
+ ['Only if needed',[['Eggs 18 ct (you have eggs: grab if under 2 dozen; week uses ~25)','Dairy 100',2.99,'~70 each'],['Fermented pickles (optional, fridge aisle)','Deli/fridge',null,'']]]
 ];
 const S=JSON.parse(localStorage.getItem('mp')||'{}');S.chk=S.chk||{};S.timers=S.timers||[];
+if(S.shopv!==2){Object.keys(S.chk).forEach(k=>{if(k.startsWith('sh'))delete S.chk[k]});S.shopv=2;localStorage.setItem('mp',JSON.stringify(S))}
 const save=()=>localStorage.setItem('mp',JSON.stringify(S));
 let tab='recipes',open=null;
 const $=s=>document.querySelector(s);
@@ -230,11 +232,11 @@ function render(){
   <button class="btn ghost" onclick="resetR('${r.id}')">Reset checkmarks</button>`;updT();}
  else if(tab==='week'){$('#h').textContent='This Week';$('#hs').textContent='Rest days ~1,800 · lift days ~2,250';
   a.innerHTML=WEEK.map(d=>`<div class="card"><div class="pad title ${d.lift?'lift':''}">${d.d}</div><table>${d.m.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</table><div class="daytot"><span>${d.p} g protein</span><span>${d.k.toLocaleString()} kcal</span></div></div>`).join('')+`<div class="note">Lift days: fast carbs right before the lift, carbs + protein right after. Losing more than 1% body weight a week or lifts dropping → add a potato (+165) on rest days.</div>`;}
- else{$('#h').textContent='Kroger List';$('#hs').textContent='Your usual store · prices Dec 5';
+ else{$('#h').textContent='Kroger List';$('#hs').textContent='Week of Dec 13 · lasagna + fajita mac · prices are estimates';
   let all=0,left=0;SHOP.forEach(([g,items])=>items.forEach((it,i)=>{if(it[2]!=null&&g!=='Only if needed'){all+=it[2];if(!S.chk['sh'+g+i])left+=it[2]}}));
   a.innerHTML=`<div class="card"><div class="tot"><span>Must-buys</span><span>$${all.toFixed(2)}</span></div><div class="tot" style="background:none"><span>Still in the cart to grab</span><span>$${left.toFixed(2)}</span></div></div>`+
   SHOP.map(([g,items])=>`<div class="sec">${g}</div><div class="card">${items.map((it,i)=>{const k='sh'+g+i;return `<div class="row ${S.chk[k]?'done':''}" onclick="tog('${k}')"><div class="chk">${S.chk[k]?'✓':''}</div><div class="txt">${it[0]}<div class="small">${it[1]}${it[3]?' · '+it[3]:''}</div></div><div style="font-weight:700">${it[2]==null?'':'$'+it[2].toFixed(2)}</div></div>`}).join('')}</div>`).join('')+
-  `<div class="note">Already home, don't buy: cooking spray, potatoes, honey, oats, Protein+ penne, frozen broccoli, California blend, cream cheese, Italian seasoning, onion powder, 90/10 ground sirloin + American singles, whey.</div><button class="btn ghost" onclick="resetShop()">Uncheck everything</button>`;}
+  `<div class="note">Home: eggs only, so this is everything for the week (Sun dinner → Sat). Milk = fairlife 2% anywhere a recipe says 1%. Steps for both preps are in today’s 1 PM calendar event.</div><button class="btn ghost" onclick="resetShop()">Uncheck everything</button>`;}
  window.scrollTo(0,0);
 }
 function openR(id){open=id;render()}
