@@ -67,7 +67,7 @@ td:last-child{text-align:right;white-space:nowrap;color:var(--acc);font-weight:7
 </style>
 </head>
 <body>
-<header><h1 id="h">Meal Prep</h1><div class="sub" id="hs">Week of Dec 13 · lasagna + fajita mac</div></header>
+<header><h1 id="h">Meal Prep</h1><div class="sub" id="hs">Week of Dec 20 · honey garlic chicken + Marry Me penne</div></header>
 <div class="wrap" id="app"></div>
 <div id="timers"></div>
 <nav>
@@ -77,81 +77,85 @@ td:last-child{text-align:right;white-space:nowrap;color:var(--acc);font-weight:7
 </nav>
 <script>
 const RECIPES=[
-{id:'gp13',name:'Sunday Game Plan',tag:'Both preps, every step · ~90 min',emoji:'⏱️🔥🧀',grad:'#334155,#0f172a',
+{id:'gp20',name:'Sunday Game Plan',tag:'Both preps, every step · ~2 h',emoji:'⏱️🍗🍝',grad:'#334155,#0f172a',
  macros:null,
- note:'Everything for BOTH recipes in one list, cooked in order. The lasagna bakes while you make the fajita mac. Makes 6 Prep A (lasagna) + 5 Prep B (fajita mac). Amounts match your Kroger list.',
+ note:'Everything for BOTH recipes in one list, cooked in order. Makes 6 Prep A (honey garlic crispy chicken) + 6 Prep B (Marry Me penne). No heat this week: no cayenne, no hot sauce. Everything is in the Kroger cart except what says (home).',
  ingredients:[
- 'GEAR: 9x13 baking dish (or any ~3 qt oven dish), foil, big pot, big pan, colander, cutting board, paper towels, 11 containers',
- '🥩 96/4 lean ground beef: 2 lb (A)',
- '🍗 Chicken breast: 1.75 lb, bite-size strips (B)',
- '🍝 Oven-ready lasagna sheets: ~16, the box (A)',
- '🍝 Elbow macaroni: 10 oz (B)',
- '🧅 1 yellow onion, diced (A)',
- '🍄 Mushrooms: 8 oz, sliced (A)',
- '🧄 Garlic: 4 cloves, minced (A)',
- '🍅 Crushed tomatoes 28 oz + tomato paste 6 oz (A)',
- '🥬 Frozen chopped spinach: 10 oz, thawed + squeezed dry (A)',
- '🧀 1% cottage cheese: 24 oz (A)',
- '🥚 1 egg (A)',
- '🧀 Grated parmesan: 1 oz, ~⅓ cup (A)',
- '🧀 Part-skim mozzarella: 6 oz (A)',
- '🫑 Frozen pepper + onion strips: 16 oz bag (B)',
- '🥛 fairlife 2% milk: 2 cups + 2 tbsp cornstarch (B)',
- '🧀 Reduced-fat cheddar: 4 oz (B, hold a handful back for the top)',
- '🧀 Cream cheese: 1 oz (B)',
- '🍅 Salsa: ½ cup (B)',
- '🫘 Black beans: 1 can, drained + rinsed (B)',
- '🌿 Italian seasoning: 1 tbsp (A)',
- '🌶️ Fajita mix (B): 2 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, 1 tsp garlic powder, ½ tsp onion powder',
- '🧂 Salt: 1 tbsp for the pasta water + pinches for both meats',
- '🧂 Black pepper (A + B)',
- '💨 Spray oil (A + B)'
+ 'GEAR: 2 sheet pans, wire rack, air fryer, big pot, big pan, 3 shallow bowls, colander, paper towels, 12 containers + 6 tiny cups',
+ '🍗 Chicken breast: ~4.5 lb family pack → 2.25 lb tenders (A) + 2.25 lb bites (B)',
+ '🥔 Russet potatoes: 3 lb, ¾-inch cubes, skin on (A). Keep the rest for hash breakfasts',
+ '🍞 Panko: 1¼ cups + Corn Flakes: ¾ cup crushed by hand (A)',
+ '🌾 Flour: ⅓ cup (A)',
+ '🥚 2 eggs + ½ cup liquid egg whites + 1 tbsp water (A)',
+ '🥦 Frozen broccoli florets: 4 x 12 oz bags → 24 oz roasted (A) + 16 oz folded in (B)',
+ '🧀 Parmesan: 1 oz (A) + 1.5 oz (B) (home)',
+ '🍯 Glaze: 2 tbsp honey + 1 tbsp butter + ½ tsp smoked paprika + ½ tsp garlic powder + 1 tsp water (honey, butter: home)',
+ '🍝 Barilla Protein+ penne: 14 oz (B)',
+ '🧄 Garlic: 4 cloves (B)',
+ '🍅 Tomato paste 2 tbsp + sun-dried tomatoes ⅓ cup chopped (B)',
+ '🥣 Chicken broth: 1 cup (B)',
+ '🥛 Carnation Lowfat 2% evaporated milk: 1 can, 12 oz (B)',
+ '🧀 Cream cheese: 3 oz (B) (home)',
+ '🌽 Cornstarch: 1.5 tbsp in 3 tbsp cold water (B) (home)',
+ '🥬 Baby spinach: 10 oz (B)',
+ '🌿 Parsley + green onion to finish',
+ '🧂 Smoked paprika, garlic + onion powder, Italian seasoning, salt, pepper, spray oil (home)'
  ],
  steps:[
- {e:'🔥',t:'Oven to 375°F. Big pot of water + 1 tbsp salt, lid on, HIGH heat (for the elbows).',min:10,tn:'Water to a boil'},
- {e:'🔪',t:'While it heats: dice the onion, slice the mushrooms, mince 4 garlic cloves. Thaw the spinach (microwave 3 min), squeeze it bone dry in paper towels. Cut the chicken into bite-size strips and toss with the fajita mix + salt. Drain + rinse the beans. In a cup, whisk 2 cups cold milk + 2 tbsp cornstarch.',min:3,tn:'Thaw spinach'},
- {e:'🥩',t:'PREP A sauce. Spray the big pan, medium-high: onion + mushrooms until soft and the water is gone.',min:6,tn:'Onion + mushrooms'},
- {e:'🍖',t:'Add the 2 lb beef, break it up, cook till no pink. Add garlic, 1 tbsp Italian seasoning, salt, pepper, the tomato paste, 30 sec. Pour in the crushed tomatoes + ½ cup water (the dry noodles drink it). Simmer.',min:10,tn:'Meat sauce'},
- {e:'🍝',t:'Water boiling: elbows in. Pull them 1 min early, they finish in the sauce. Save ½ cup pasta water, drain.',min:7,tn:'Elbows'},
- {e:'🥣',t:'Cheese layer: cottage cheese + egg + parmesan. Blend smooth if you have a blender, or mash hard with a fork. Stir in the spinach.'},
- {e:'🧱',t:'Build it in the 9x13: thin layer of sauce, sheets (break to fit), ⅓ of the cheese mix, sauce. Do that 3 times. Last sheets, rest of the sauce. Cover every noodle edge or it stays hard. Mozzarella on top.'},
- {e:'♨️',t:'Spray the underside of a foil sheet, cover tight, bake. Clean the pan while it goes.',min:35,tn:'Lasagna covered'},
- {e:'🍗',t:'PREP B (while it bakes). Spray the pan, HIGH heat. Chicken in two batches so it browns instead of steaming. Cut the biggest piece: no pink. Into a bowl.',min:7,tn:'Chicken'},
- {e:'🫑',t:'Same pan, high: frozen pepper strips straight in. Cook till the water is gone and the edges char. Into the chicken bowl.',min:6,tn:'Peppers'},
- {e:'🥛',t:'Medium heat: whisk the milk + cornstarch again, pour in, keep whisking till it bubbles and coats a spoon.',min:4,tn:'Cheese sauce'},
- {e:'🧀',t:'Heat OFF: cheddar (minus a handful) + cream cheese, stir till smooth. Stir in ½ cup salsa. Elbows, chicken, peppers and beans in. Too thick? Splash of pasta water.'},
- {e:'⏰',t:'Lasagna timer done: foil OFF, back in uncovered.',min:10,tn:'Lasagna uncovered'},
- {e:'✨',t:'LOOKS: broiler on HIGH, lasagna on the top rack till the cheese browns in spots. Watch it, it burns fast. Fajita mac: split into 5 containers, last cheddar + a spoon of salsa + a pinch of smoked paprika on top.',min:2.5,tn:'Broil'},
- {e:'⏳',t:'Let the lasagna rest before cutting or it slides apart. Then cut 6 squares into containers.',min:15,tn:'Rest lasagna'},
- {e:'❄️',t:'Lids off, cool 20 min. Fridge = what you eat through Wednesday. Freezer = Thursday and later.',min:20,tn:'Cool down'}
+ {e:'🔥',t:'Oven to 425°F. Cube 3 lb potatoes, PAT DRY, spray oil, 1 tsp smoked paprika, garlic powder, salt. 2 sheet pans, one layer. In. Flip at 20 min.',min:35,tn:'Potatoes'},
+ {e:'🔪',t:'While they roast: cut 2.25 lb chicken into 1-inch tenders (A) and 2.25 lb into bites (B). PAT DRY. Tenders: salt, pepper, 1 tsp garlic powder. Bites: Italian seasoning, paprika, salt.'},
+ {e:'🥣',t:'Breading line: bowl 1 flour + 1 tsp smoked paprika + salt. Bowl 2 eggs + whites + 1 tbsp water. Bowl 3 panko + crushed cornflakes + garlic + onion powder + salt. Flour → egg → crumbs, press hard. Rest on a rack.',min:5,tn:'Breading rests'},
+ {e:'🍝',t:'Big pot of salted water on HIGH for the penne.',min:10,tn:'Water to a boil'},
+ {e:'🍗',t:'PREP B. Big pan, very hot, spray oil. Bites in 2 batches, 3 min a side without moving. Deep golden. Out.',min:6,tn:'Sear batch 1'},
+ {e:'🍝',t:'Water boiling: penne in, 1 min under the box. Save 1 cup pasta water, drain.',min:10,tn:'Penne'},
+ {e:'🥛',t:'Same pan: 4 garlic cloves + 2 tbsp paste, 1 min. Sun-dried tomatoes + 1 cup broth + the evaporated milk + 3 oz cream cheese. Simmer, then cornstarch slurry till glossy.',min:4,tn:'Marry Me sauce'},
+ {e:'🥬',t:'Heat OFF: 1.5 oz parmesan. Spinach in till it wilts. Microwave 16 oz broccoli, fold in. Penne + most of the chicken in, loosen with pasta water. 6 containers, golden chicken bits on top, parsley + parm.'},
+ {e:'🍗',t:'Potatoes out, broccoli in: 24 oz florets, spray oil, garlic powder, salt, 425°F. Parmesan on when it comes out.',min:20,tn:'Broccoli'},
+ {e:'💨',t:'Tenders: spray BOTH sides well. Air fryer 400°F, one layer, flip at 7. Deep golden + 165°F inside. 3-4 batches.',min:13,tn:'Air fry batch'},
+ {e:'🍯',t:'Glaze: honey + butter + smoked paprika + garlic powder + pinch of salt + 1 tsp water, microwave 30 sec, stir. Split into 6 tiny cups. Glaze goes on AFTER reheating, never before storing.'},
+ {e:'📦',t:'Prep A containers: potatoes one side, broccoli the other, tenders on top. Cool 20 min, lids on. Fridge = through Wednesday, freezer = Thursday and later.',min:20,tn:'Cool down'}
  ]},
-{id:'las',name:'Spinach Beef Lasagna (cut)',tag:'Prep A · 6 portions',emoji:'🍝🥩🧀',grad:'#b91c1c,#450a0a',
- macros:{kcal:600,p:65,c:50,f:15},
- note:'My own cut lasagna: 96/4 beef, blended 1% cottage cheese instead of ricotta, spinach in the cheese layer, part-skim mozzarella on top. ~5 g fiber a portion. Numbers are my estimate.',
- ingredients:['2 lb 96/4 lean ground beef','1 yellow onion, diced','8 oz mushrooms, sliced','4 garlic cloves, minced','28 oz crushed tomatoes + 6 oz tomato paste + ½ cup water','1 tbsp Italian seasoning, salt, pepper','24 oz 1% cottage cheese','1 egg','1 oz grated parmesan (~⅓ cup)','10 oz frozen chopped spinach, thawed + squeezed dry','~16 oven-ready lasagna sheets','6 oz part-skim mozzarella','Spray oil, foil'],
+{id:'hgc',name:'Honey Garlic Crispy Chicken (no heat)',tag:'Prep A · 6 portions · lunch',emoji:'🍗🍯🥔',grad:'#b45309,#451a03',
+ macros:{kcal:610,p:52,c:76,f:11},
+ note:'Craggy panko + cornflake crust, air-fried, honey garlic glaze on at the end. No cayenne or hot sauce. 2 tbsp honey for the whole batch (~6 g added sugar a portion). Numbers are my estimate.',
+ ingredients:['2.25 lb chicken breast, 1-inch tenders','3 lb russet potatoes, ¾-inch cubes','⅓ cup flour + 1 tsp smoked paprika','2 eggs + ½ cup liquid egg whites + 1 tbsp water','1¼ cups panko + ¾ cup crushed cornflakes','24 oz frozen broccoli florets + 1 oz parmesan','Glaze: 2 tbsp honey, 1 tbsp butter, ½ tsp smoked paprika, ½ tsp garlic powder, 1 tsp water','Garlic + onion powder, salt, pepper, spray oil'],
  steps:[
- {e:'🔥',t:'Oven to 375°F. Spray a big pan, medium-high: onion + mushrooms till soft and dry.',min:6,tn:'Onion + mushrooms'},
- {e:'🍖',t:'Beef in, break it up, cook till no pink. Garlic, Italian seasoning, salt, pepper, paste, 30 sec. Crushed tomatoes + ½ cup water, simmer.',min:10,tn:'Meat sauce'},
- {e:'🥣',t:'Cottage cheese + egg + parmesan, blended or mashed smooth. Stir in the spinach.'},
- {e:'🧱',t:'9x13: sauce, sheets, ⅓ cheese mix, sauce. 3 times. Last sheets + rest of the sauce covering every edge. Mozzarella on top.'},
- {e:'♨️',t:'Sprayed foil on tight, bake.',min:35,tn:'Covered'},
- {e:'⏰',t:'Foil off, bake uncovered.',min:10,tn:'Uncovered'},
- {e:'✨',t:'LOOKS: broiler on high, top rack, till the cheese browns in spots. Don’t walk away.',min:2.5,tn:'Broil'},
- {e:'📦',t:'Rest 15 min, then cut 6 squares. Reheat: lid cracked, microwave 2 min, rest 1 min, 1 more min till hot in the middle.',min:15,tn:'Rest'}
+ {e:'🥔',t:'Potatoes: pat dry, spray, paprika, garlic powder, salt. 425°F, one layer, flip at 20.',min:35,tn:'Potatoes'},
+ {e:'🥣',t:'Flour → egg → crumbs, press hard. Rest 5 min.',min:5,tn:'Rest'},
+ {e:'💨',t:'Spray both sides. Air fryer 400°F, flip at 7, till deep golden.',min:13,tn:'Air fry'},
+ {e:'🥦',t:'Broccoli 425°F till the tips brown, parmesan on top.',min:20,tn:'Broccoli'},
+ {e:'✨',t:'LOOKS: tenders on top of the container. To eat: air fryer 380°F 5-6 min, THEN brush on the glaze cup, green onion on top.',min:6,tn:'Reheat'}
  ]},
-{id:'fmac',name:'Chicken Fajita Mac',tag:'Prep B · 5 portions',emoji:'🫑🍗🧀',grad:'#ea580c,#7c2d12',
- macros:{kcal:645,p:60,c:67,f:14},
- note:'My own cut version of loaded mac: chicken breast, a milk + cornstarch cheese sauce instead of cream, 4 oz reduced-fat cheddar, peppers and black beans for ~8 g fiber. fairlife 2% milk. Numbers are my estimate.',
- ingredients:['1.75 lb chicken breast, bite-size strips','2 tsp chili powder, 1 tsp cumin, 1 tsp smoked paprika, 1 tsp garlic powder, ½ tsp onion powder, salt','10 oz elbow macaroni','16 oz frozen pepper + onion strips','2 cups fairlife 2% milk + 2 tbsp cornstarch','4 oz reduced-fat shredded cheddar','1 oz cream cheese','½ cup salsa','1 can black beans, drained + rinsed','Spray oil'],
+{id:'mmp',name:'Marry Me Chicken Penne',tag:'Prep B · 6 portions · dinner',emoji:'🍝🍗🍅',grad:'#c2410c,#431407',
+ macros:{kcal:595,p:59,c:65,f:11},
+ note:'Seared chicken, sun-dried tomato sauce made with lowfat evaporated milk + a little cream cheese instead of heavy cream, protein pasta, spinach and broccoli folded in. Numbers are my estimate.',
+ ingredients:['2.25 lb chicken breast, bites','14 oz Barilla Protein+ penne','4 garlic cloves + 2 tbsp tomato paste','⅓ cup sun-dried tomatoes, chopped','1 cup chicken broth','12 oz can Carnation Lowfat 2% evaporated milk','3 oz cream cheese','1.5 tbsp cornstarch + 3 tbsp cold water','1.5 oz parmesan','10 oz baby spinach','16 oz frozen broccoli','Italian seasoning, paprika, salt, parsley, spray oil'],
  steps:[
- {e:'🍝',t:'Salted boiling water: elbows, 1 min less than the box. Save ½ cup pasta water, drain.',min:7,tn:'Elbows'},
- {e:'🍗',t:'Toss the chicken with the spices + salt. Spray the pan, HIGH heat, two batches, no crowding. No pink inside. Out.',min:7,tn:'Chicken'},
- {e:'🫑',t:'Same pan, high: frozen pepper strips till the water is gone and the edges char. Out.',min:6,tn:'Peppers'},
- {e:'🥛',t:'Whisk cold milk + cornstarch, pour in on medium, whisk till bubbling and thick.',min:4,tn:'Cheese sauce'},
- {e:'🧀',t:'Heat off: cheddar (keep a handful) + cream cheese, stir smooth. Salsa in. Elbows, chicken, peppers, beans in. Loosen with pasta water.'},
- {e:'✨',t:'LOOKS: 5 containers, last cheddar + a spoon of salsa + a pinch of smoked paprika on top. Reheat: splash of milk, lid cracked, microwave 2 min, stir, 1 more min.'}
+ {e:'🍝',t:'Penne 1 min under the box. Save 1 cup pasta water.',min:10,tn:'Penne'},
+ {e:'🍗',t:'Very hot pan, 2 batches, 3 min a side without moving. Out.',min:6,tn:'Sear'},
+ {e:'🥛',t:'Garlic + paste 1 min. Tomatoes, broth, evap milk, cream cheese. Simmer, slurry till glossy.',min:4,tn:'Sauce'},
+ {e:'🥬',t:'Heat off: parmesan, spinach, broccoli, penne, chicken. Loosen with pasta water.'},
+ {e:'✨',t:'LOOKS: golden chicken bits on top, parmesan snow, pepper, parsley. Reheat with a splash of milk, stir till glossy.'}
  ]},
-{id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Tue/Wed/Fri/Sat/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
+{id:'om',name:'Veggie Omelette',tag:'Breakfast · Mon + Thu',emoji:'🍳🫑🧀',grad:'#ca8a04,#713f12',
+ macros:{kcal:530,p:45,c:52,f:18},
+ note:'The egg swap for when plain eggs get old. With 2 slices toast it already hits the breakfast target, no banana needed. Numbers are my estimate.',
+ ingredients:['2 eggs + 100 ml liquid egg whites','½ cup frozen pepper & onion blend','Handful of frozen spinach','¼ cup (1 oz) reduced fat cheddar','2 slices Dave’s Killer Bread','Spray oil, salt, pepper'],
+ steps:[
+ {e:'🫑',t:'Spray the pan, medium. Peppers till the water cooks off, then spinach 1 min.',min:4,tn:'Veg'},
+ {e:'🍳',t:'Whisk eggs + whites, pour over, tilt the pan, lid on till the top just sets.',min:2,tn:'Set'},
+ {e:'🧀',t:'Cheddar on one half, fold, 30 sec. Toast dark golden.'}
+ ]},
+{id:'hash',name:'Potato Hash + Eggs',tag:'Breakfast · Tue + Sat (lift days)',emoji:'🥔🍳',grad:'#78716c,#1c1917',
+ macros:{kcal:490,p:29,c:70,f:10},
+ note:'Tue: 1 potato + banana (~490). Sat after the lift: 2 potatoes + banana (~660, ~105 g carbs). The 4 spare potatoes cover Tue hash, Tue lunch, Sat hash x2. Potatoes come from the 5 lb bag. Numbers are my estimate.',
+ ingredients:['1 medium russet (2 on Sat), ½-inch cubes, skin on','½ cup frozen pepper & onion blend','2 eggs + 100 ml liquid egg whites','1 banana','Spray oil, salt, smoked paprika'],
+ steps:[
+ {e:'⚡',t:'Cubes in a bowl, microwave, pat dry.',min:3,tn:'Par-cook'},
+ {e:'💨',t:'Spray, salt, paprika. Air fryer 400°F, shake halfway. Peppers in for the last 5 min.',min:12,tn:'Hash'},
+ {e:'🍳',t:'Fry or soft-scramble the eggs, put them on top. Green onion + pepper.',min:3,tn:'Eggs'}
+ ]},
+{id:'oat',name:'Oatmeal + Egg Scramble',tag:'Breakfast · Wed/Fri/Sun',emoji:'🥣🍳',grad:'#a16207,#422006',
  macros:{kcal:545,p:41,c:56,f:15},
  note:'Saturday after the lift: 2 tbsp honey instead of 1 (~590 kcal).',
  ingredients:['40 g oats (½ cup)','1 cup fairlife 2% milk','1 tbsp honey','2 eggs + 100 ml liquid egg whites','Spray oil'],
@@ -160,9 +164,9 @@ const RECIPES=[
  {e:'🍳',t:'Meanwhile: spray a pan, medium heat, eggs + whites, stir slowly until just set.',min:3,tn:'Scramble'},
  {e:'🍯',t:'Honey on the oats. Done.'}
  ]},
-{id:'egg',name:'Eggs + Toast',tag:'Breakfast · Mon/Thu, Sat pre-shift',emoji:'🍳🍞',grad:'#ca8a04,#713f12',
+{id:'egg',name:'Eggs + Toast',tag:'Sun lunch · Sat dinner',emoji:'🍳🍞',grad:'#ca8a04,#713f12',
  macros:{kcal:550,p:31,c:73,f:17},
- note:'Mon/Thu: 3 eggs, 2 toast, banana (~550). Sat 2:30: 3 eggs, 2 toast, carrots (~475). Sun lunch: 2 eggs + 100 ml whites, 2 toast (~425). Bread = Dave’s Killer Bread 21 Whole Grains: 110 kcal + 6 g protein a slice.',
+ note:'Sun lunch: 2 eggs + 100 ml whites, 2 toast (~365). Sat dinner: 3 eggs, 2 toast, 3 oz deli ham, baby carrots (~495). Mon/Thu breakfast is the veggie omelette this week. Bread = Dave’s Killer Bread 21 Whole Grains: 110 kcal + 6 g protein a slice.',
  ingredients:['3 eggs','2 slices Dave’s Killer Bread 21 Whole Grains (110 kcal, 6 g protein each)','1 banana or a handful of baby carrots','Spray oil'],
  steps:[
  {e:'🍞',t:'Bread in the toaster.'},
@@ -186,9 +190,9 @@ const RECIPES=[
  {e:'🥦',t:'Veg + water in a bowl, cover with a plate. Microwave.',min:3,tn:'Broccoli'},
  {e:'🧂',t:'Drain, salt and pepper.'}
  ]},
-{id:'ham',name:'Ham Sandwich',tag:'Snack · Sun 3 PM',emoji:'🥪',grad:'#be185d,#500724',
+{id:'ham',name:'Ham Sandwich',tag:'Snack · Sun 3 PM (processed meat: once a week)',emoji:'🥪',grad:'#be185d,#500724',
  macros:{kcal:315,p:27,c:44,f:5},note:null,
- ingredients:['2 slices Dave’s Killer Bread 21 Whole Grains','4 oz Land O’Frost honey ham (~120 kcal)','Mustard'],
+ ingredients:['2 slices Dave’s Killer Bread 21 Whole Grains','3 oz Kroger Black Forest ham','Mustard'],
  steps:[{e:'🥪',t:'Mustard on the bread, ham in. That’s it.'}]},
 {id:'burg',name:'Garlic Parm Smash Burger (cut)',tag:'Swap for any prep portion · 2 burgers per lb',emoji:'🍔🧄🧀',grad:'#ea580c,#431407',
  macros:{kcal:490,p:43,c:24,f:24},
@@ -203,25 +207,24 @@ const RECIPES=[
  ]}
 ];
 const WEEK=[
- {d:'Sunday',k:1940,p:159,m:[['Breakfast: oatmeal + egg scramble',525],['Lunch: 2 eggs + whites, 2 toast',425],['3 PM: ham sandwich',315],['Dinner: fajita mac + broccoli',675]]},
- {d:'Monday',k:1825,p:154,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: lasagna',600],['7:00: fajita mac + green beans',675]]},
- {d:'Tuesday · LIFT',lift:1,k:2245,p:170,m:[['6:30: oatmeal + egg scramble',525],['2:30 pre-lift: banana + toast + honey',280],['After the walk: fajita mac + potato',810],['7:00: lasagna + broccoli',630]]},
- {d:'Wednesday',k:1785,p:136,m:[['6:30: oatmeal + egg scramble',525],['2:30: lasagna + baby carrots',630],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
- {d:'Thursday',k:1825,p:154,m:[['6:30: 3 eggs, 2 toast, banana',550],['2:30: lasagna',600],['7:00: fajita mac + green beans',675]]},
- {d:'Friday',k:1785,p:136,m:[['6:30: oatmeal + egg scramble',525],['2:30: lasagna + baby carrots',630],['Break: banana',105],['8:05: 2 eggs + whites, toast, milk, banana',525]]},
- {d:'Saturday · LIFT',lift:1,k:2320,p:147,m:[['5:30 pre-lift: banana',105],['7:00: oatmeal (2 tbsp honey) + eggs',590],['11:30: lasagna + potato',765],['2:30: 3 eggs, 2 toast, carrots',475],['Break: banana',105],['8:05: milk + toast + honey',280]]}
+ {d:'Sunday Dec 20 · prep day',k:1890,p:164,m:[['6:30: oatmeal + egg scramble',525],['11:45: 2 eggs + whites, 2 toast',365],['3 PM: ham sandwich',255],['5:30: Marry Me penne + green beans + milk',745]]},
+ {d:'Monday',k:1915,p:173,m:[['6:30: veggie omelette + 2 toast',530],['11:45: honey garlic chicken + carrots or broccoli',660],['3:30: banana',105],['7:00: Marry Me penne + broccoli or green beans',620]]},
+ {d:'Tuesday · LIFT',lift:1,k:2140,p:169,m:[['6:30: potato hash + banana',490],['11:45: honey garlic chicken + veg + potato',820],['3:30: banana + glass of milk',210],['7:00: Marry Me penne + veg',620]]},
+ {d:'Wednesday',k:1910,p:164,m:[['6:30: oatmeal + egg scramble',525],['11:45: honey garlic chicken + veg',660],['3:30: banana',105],['7:00: Marry Me penne + veg',620]]},
+ {d:'Thursday (Christmas Eve)',k:1915,p:173,m:[['8:05: veggie omelette + 2 toast',530],['11:45: honey garlic chicken + veg',660],['3:30: banana',105],['7:00: Marry Me penne + veg (or family dinner, freeze the portion)',620]]},
+ {d:'Friday (Christmas)',k:1910,p:164,m:[['8:05: oatmeal + egg scramble',525],['11:45: honey garlic chicken + veg',660],['3:30: banana',105],['7:00: Marry Me penne + veg (or family dinner, freeze the portion)',620]]},
+ {d:'Saturday · LIFT',lift:1,k:2130,p:147,m:[['5:30 pre-lift: banana',105],['7:00: potato hash (2 potatoes) + banana',660],['11:30: honey garlic chicken + veg',660],['3:30: banana + glass of milk',210],['7:00: 3 eggs, 2 toast, 3 oz ham, carrots',495]]}
 ];
 const SHOP=[
- ['Meat',[['96/4 lean ground beef, 2 lb (lasagna)','Meat 101',13.98,'~1,200 kcal'],['Chicken breast, ~2 lb pack (fajita mac needs 1.75)','Meat 101',5.50,'~1,100 kcal'],['Kroger Black Forest deli ham 9 oz (Sun sandwich)','Packaged Meat 111',3.79,'~270 kcal']]],
- ['Dairy',[['fairlife 2% milk 52 oz x2 (oatmeal, fajita mac sauce, Sat milk)','Dairy 100',9.58,'120/cup · 13 g protein'],['Kroger liquid egg whites 32 oz','Dairy 100',6.79,'~530 kcal'],['1% low-fat cottage cheese 24 oz (lasagna)','Dairy 100',3.49,''],['Part-skim shredded mozzarella 8 oz (use 6)','Dairy 100',2.49,''],['Reduced-fat shredded cheddar 8 oz (use 4)','Dairy 100',2.49,''],['Cream cheese 8 oz brick (use 1 oz)','Dairy 100',1.79,''],['Kroger grated parmesan 8 oz (use 1 oz)','Aisle 4',3.49,'']]],
- ['Produce',[['2 bunches bananas (12)','Fruit',2.06,'~1,260 kcal'],['Baby carrots 16 oz x2','Produce',2.38,''],['Russet potatoes 3 lb bag (Tue + Sat)','Produce',2.99,''],['1 yellow onion','Produce',0.99,''],['White mushrooms 8 oz','Produce',1.99,''],['Garlic, 1 bulb','Produce table 4',0.79,'']]],
- ['Frozen',[['Frozen chopped spinach 10 oz (lasagna)','Frozen',1.49,''],['Frozen pepper + onion strips 16 oz (fajita mac)','Frozen',2.49,''],['Frozen green beans x2 (dinner side)','Frozen',2.50,''],['Frozen broccoli x1','Frozen',1.25,'']]],
- ['Bread, pasta & cans',[['Dave’s Killer Bread 21 Whole Grains','Aisle 2',5.99,'110/slice'],['Old-fashioned oats 18 oz','Cereal aisle',2.29,''],['Oven-ready lasagna sheets, 1 box','Pasta aisle',2.99,''],['Elbow macaroni 16 oz (use 10)','Pasta aisle',1.25,''],['Crushed tomatoes 28 oz','Canned aisle',1.79,''],['Tomato paste 6 oz','Canned aisle',0.79,''],['Black beans 15 oz can','Canned aisle',0.99,''],['Salsa, 16 oz jar','Chips/Mexican aisle',2.99,'']]],
- ['Pantry (skip anything still in the cabinet)',[['Cooking spray','Aisle 7',2.99,''],['Honey 12 oz (oatmeal, 1 tbsp a day; skip it if you can’t find it)','Peanut butter & jelly aisle, near the syrup',4.99,''],['Cornstarch (fajita mac sauce)','Baking aisle',1.79,''],['Yellow mustard','Condiments',1.29,''],['Italian seasoning','Aisle 6',1.25,''],['Chili powder','Aisle 6',1.25,''],['Cumin','Aisle 6',1.25,''],['Smoked paprika','Aisle 6',1.25,''],['Garlic powder','Aisle 6',1.25,''],['Onion powder','Aisle 6',1.25,'']]],
- ['Only if needed',[['Eggs 18 ct (you have eggs: grab if under 2 dozen; week uses ~25)','Dairy 100',2.99,'~70 each'],['Fermented pickles (optional, fridge aisle)','Deli/fridge',null,'']]]
+ ['Meat',[['Heritage Farm boneless skinless chicken breasts, ~4.5 lb (A + B)','Meat',11.66,'$2.59/lb, weighed at pickup'],['Kroger Black Forest ham 9 oz (Sun sandwich + Sat dinner)','Deli',2.99,'sale']]],
+ ['Dairy & eggs',[['fairlife 2% milk 52 oz x2','Dairy',10.98,'$5.49 each, sale'],['Kroger cage-free large eggs 18 ct x2','Dairy',5.96,''],['Kroger liquid egg whites 32 oz','Dairy',6.79,''],['Kroger reduced fat sharp cheddar, shredded 8 oz (omelettes)','Dairy',2.00,'sale']]],
+ ['Produce',[['Bananas, 3 bunches (~14)','Produce',3.09,'~$1.03 a bunch'],['Kroger baby carrots 2 lb','Produce',2.25,''],['Kroger russet potatoes 5 lb (3 lb prep, rest = hash + Tue potato)','Produce',3.29,''],['Kroger baby spinach 10 oz (B)','Produce',3.99,''],['Green onions','Produce',1.19,''],['Garlic, 1 bulb','Produce',0.79,''],['Parsley','Produce',1.29,'']]],
+ ['Frozen',[['Kroger broccoli florets 12 oz x4 (A + B)','Aisle 11',6.00,'2 for $3'],['Kroger 3 pepper & onion blend 12 oz x2 (omelette + hash)','Aisle 11',3.00,'2 for $3'],['Kroger frozen spinach cut leaf 12 oz (omelette)','Aisle 11',1.50,'chopped was out'],['Kroger green beans 12 oz','Aisle 11',1.29,''],['Kroger California Style blend 12 oz','Aisle 11',1.50,'']]],
+ ['Bread, pasta & pantry',[['Dave’s Killer Bread 21 Whole Grains 27 oz x2','Aisle 2',13.58,'110/slice'],['Barilla Protein+ penne 14.5 oz (B)','Aisle 4',2.49,'sale'],['Carnation Lowfat 2% evaporated milk 12 oz (B)','Aisle 7',1.69,'fat-free isn’t sold here'],['Kroger panko 8 oz (A)','Aisle 7',2.29,''],['Kroger all-purpose flour 2 lb (A)','Aisle 7',1.59,''],['Kellogg’s Corn Flakes 12 oz (A crust)','Aisle 9',3.99,'sale'],['California Sun Dry julienne sun-dried tomatoes 3 oz (B)','Produce/aisle',3.99,''],['Kroger 99% fat-free chicken broth 32 oz (B)','Aisle 5',1.49,''],['Kroger tomato paste 6 oz (B)','Aisle 6',0.99,'']]],
+ ['Only if needed',[['Check home: honey, butter, cream cheese, parmesan, cornstarch, spray oil, Italian seasoning, smoked paprika, garlic + onion powder, cinnamon','Home',null,'not in the cart'],['Old-fashioned oats (Wed/Fri/Sun oatmeal)','Cereal aisle',2.29,'only if low'],['Fermented pickles (optional, fridge aisle)','Deli/fridge',null,'']]]
 ];
 const S=JSON.parse(localStorage.getItem('mp')||'{}');S.chk=S.chk||{};S.timers=S.timers||[];
-if(S.shopv!==2){Object.keys(S.chk).forEach(k=>{if(k.startsWith('sh'))delete S.chk[k]});S.shopv=2;localStorage.setItem('mp',JSON.stringify(S))}
+if(S.shopv!==3){Object.keys(S.chk).forEach(k=>{if(k.startsWith('sh'))delete S.chk[k]});S.shopv=3;localStorage.setItem('mp',JSON.stringify(S))}
 const save=()=>localStorage.setItem('mp',JSON.stringify(S));
 let tab='recipes',open=null;
 const $=s=>document.querySelector(s);
@@ -229,7 +232,7 @@ const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60
 function render(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
  const a=$('#app');
- if(tab==='recipes'&&!open){$('#h').textContent='Meal Prep';$('#hs').textContent='Week of Dec 13 · lasagna + fajita mac';
+ if(tab==='recipes'&&!open){$('#h').textContent='Meal Prep';$('#hs').textContent='Week of Dec 20 · honey garlic chicken + Marry Me penne';
   a.innerHTML=RECIPES.map(r=>`<div class="card" onclick="openR('${r.id}')"><div class="hero" style="background:linear-gradient(135deg,${r.grad})">${r.emoji}</div><div class="pad"><div class="title">${r.name}</div><div class="small">${r.tag}</div>${r.macros?`<div class="chips"><span class="chip"><b>${r.macros.kcal}</b> kcal</span><span class="chip"><b>${r.macros.p}g</b> protein</span><span class="chip">${r.macros.c}g carbs</span><span class="chip">${r.macros.f}g fat</span></div>`:''}</div></div>`).join('');}
  else if(tab==='recipes'){const r=RECIPES.find(x=>x.id===open);$('#h').textContent=r.name;$('#hs').textContent=r.tag;
   const done=k=>S.chk[k]?'done':'';
@@ -241,7 +244,7 @@ function render(){
   <button class="btn ghost" onclick="resetR('${r.id}')">Reset checkmarks</button>`;updT();}
  else if(tab==='week'){$('#h').textContent='This Week';$('#hs').textContent='Rest days ~1,800 · lift days ~2,250 · prep kcal are estimates';
   a.innerHTML=WEEK.map(d=>`<div class="card"><div class="pad title ${d.lift?'lift':''}">${d.d}</div><table>${d.m.map(m=>`<tr><td>${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</table><div class="daytot"><span>${d.p} g protein</span><span>${d.k.toLocaleString()} kcal</span></div></div>`).join('')+`<div class="note">Lift days: fast carbs right before the lift, carbs + protein right after. Losing more than 1% body weight a week or lifts dropping → add a potato (+165) on rest days.</div>`;}
- else{$('#h').textContent='Kroger List';$('#hs').textContent='Week of Dec 13 · lasagna + fajita mac · prices are estimates';
+ else{$('#h').textContent='Kroger List';$('#hs').textContent='Week of Dec 20 · already in your Kroger.com cart · Dec 18 prices';
   let all=0,left=0;SHOP.forEach(([g,items])=>items.forEach((it,i)=>{if(it[2]!=null&&g!=='Only if needed'){all+=it[2];if(!S.chk['sh'+g+i])left+=it[2]}}));
   a.innerHTML=`<div class="card"><div class="tot"><span>Must-buys</span><span>$${all.toFixed(2)}</span></div><div class="tot" style="background:none"><span>Still in the cart to grab</span><span>$${left.toFixed(2)}</span></div></div>`+
   SHOP.map(([g,items])=>`<div class="sec">${g}</div><div class="card">${items.map((it,i)=>{const k='sh'+g+i;return `<div class="row ${S.chk[k]?'done':''}" onclick="tog('${k}')"><div class="chk">${S.chk[k]?'✓':''}</div><div class="txt">${it[0]}<div class="small">${it[1]}${it[3]?' · '+it[3]:''}</div></div><div style="font-weight:700">${it[2]==null?'':'$'+it[2].toFixed(2)}</div></div>`}).join('')}</div>`).join('')+
